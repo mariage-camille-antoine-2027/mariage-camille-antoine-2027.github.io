@@ -154,15 +154,29 @@ fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 .story .txt{margin:32px auto 0;max-width:640px;display:grid;gap:16px;font-family:"EB Garamond",Georgia,serif;font-size:16px;line-height:1.55}
 .story .pill{display:flex;width:fit-content;margin:40px auto 0;min-height:44px;color:var(--wine)}
 
-/* faq */
-.faq{display:grid;gap:16px;max-width:640px;margin-top:32px}
-.faq details{background:var(--lime);border-radius:8px;border:1px solid transparent;transition:background-color .3s,border-color .3s}
-.faq details[open]:not(.closing){background:var(--pink2);border-color:var(--wine)}
-.faq summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;font-weight:600;cursor:pointer}
+/* faq : cartes en verre dépoli sur un fond de couleurs floues */
+#faq{position:relative;isolation:isolate}
+.faq{position:relative;display:grid;gap:12px;max-width:680px;margin-top:36px}
+.faq::before,.faq::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(48px);pointer-events:none}
+.faq::before{width:62%;height:70%;left:-8%;top:-6%;background:radial-gradient(circle at 40% 40%,#ff9fd8 0,#ffc4ec 45%,transparent 70%);opacity:.85;animation:blob1 16s ease-in-out infinite alternate}
+.faq::after{width:58%;height:66%;right:-12%;bottom:-10%;background:radial-gradient(circle at 60% 60%,#d9e84a 0,#eef59a 45%,transparent 70%);opacity:.8;animation:blob2 19s ease-in-out infinite alternate}
+@keyframes blob1{to{transform:translate(12%,14%) scale(1.08)}}
+@keyframes blob2{to{transform:translate(-14%,-10%) scale(1.1)}}
+.faq details{position:relative;border-radius:18px;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -12px rgba(82,16,50,.18);transition:background-color .3s,box-shadow .3s,border-color .3s}
+.faq details:hover{background:rgba(255,255,255,.5)}
+.faq details[open]:not(.closing){background:rgba(255,255,255,.66);border-color:rgba(255,255,255,.95);box-shadow:0 1px 0 #fff inset,0 18px 40px -16px rgba(82,16,50,.28)}
+.faq summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px 12px 20px;font-weight:600;color:var(--wine);cursor:pointer;border-radius:18px}
+.faq summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none}
-.faq details[open]:not(.closing) summary::after{transform:translateY(2px) rotate(-135deg)}
-.faq p{padding:0 16px 16px;line-height:1.4;color:var(--wine)}
+.faq summary::after{content:"";margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23521032' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow:0 0 0 1px rgba(82,16,50,.08);transition:transform .35s cubic-bezier(.25,.8,.25,1),background-color .3s}
+.faq details[open]:not(.closing) summary::after{transform:rotate(45deg);background-color:var(--wine);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.faq p{padding:0 56px 18px 20px;line-height:1.5;color:var(--moss)}
+@media (max-width:600px){.faq p{padding-right:20px}}
 
 footer{padding:48px clamp(28px,5vw,48px)}
 footer .wrap{max-width:1034px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
@@ -178,7 +192,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   .cal{margin-inline:auto}
   .menu{position:static}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}.faq::before,.faq::after{animation:none}}
 </style>
 </head>
 <body>
