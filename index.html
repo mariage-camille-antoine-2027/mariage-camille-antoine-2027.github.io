@@ -93,6 +93,7 @@ legend{margin-bottom:8px;padding:0}
 .field textarea{padding:12px 16px;min-height:72px;resize:vertical}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .person{display:grid;align-content:start;gap:14px;padding:18px;border-radius:20px;background:#fff1fb;border:1px solid #52103222}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .person h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .person .rm{min-height:36px;padding:0 12px;border:1px solid #52103255;border-radius:999px;background:none;color:var(--wine);font:500 13px Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
 .add{justify-self:start;min-height:44px;margin-top:12px;padding:0 18px;border:1.5px dashed var(--wine);border-radius:999px;background:none;color:var(--wine);font:600 15px Inter,sans-serif;cursor:pointer}
@@ -206,7 +207,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
             <label><input type="radio" name="intention" value="Absent"> <span id="lbl-no">Je ne pourrai pas venir</span></label>
           </div>
         </fieldset>
-        <fieldset id="f-party"><legend>Vous êtes&nbsp;?</legend>
+        <fieldset id="f-party"><legend>Vous serez&nbsp;?</legend>
           <div class="opts">
             <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
             <label><input type="radio" name="partySize" value="2"> En couple</label>
@@ -307,7 +308,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     const el = document.createElement("div");
     el.className = "person"; el.dataset.id = id;
     el.innerHTML = `<h3><span>${title}</span>${removable ? '<button type="button" class="rm">Retirer</button>' : ""}</h3>
-      <label class="field">Prénom, nom<input name="${id}_name" maxlength="100" autocomplete="off"></label>
+      <div class="names">
+        <label class="field">Prénom<input name="${id}_first" maxlength="60" autocomplete="off"></label>
+        <label class="field">Nom<input name="${id}_last" maxlength="60" autocomplete="off"></label>
+      </div>
       <fieldset class="present-only"><legend>Régime alimentaire</legend>
         <div class="opts">
           <label><input type="radio" name="${id}_diet" value="Aucun"> Aucun</label>
@@ -362,7 +366,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     if (!form.intention.value) bad.push(document.getElementById("f-come"));
     if (!form.partySize.value) bad.push(document.getElementById("f-party"));
     if (present && !form.hasKids.value) bad.push(document.getElementById("f-kids"));
-    [...ids, ...kidIds].forEach(id => { if (val(id + "_name").length < 2) bad.push(form.querySelector(`[name="${id}_name"]`).closest(".field")); });
+    [...ids, ...kidIds].forEach(id => ["first", "last"].forEach(k => { if (!val(id + "_" + k)) bad.push(form.querySelector(`[name="${id}_${k}"]`).closest(".field")); }));
     if (bad.length) {
       bad.forEach(x => x.classList.add("bad"));
       status.className = "status err";
@@ -374,8 +378,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
       partySize: couple ? "2" : "1", intention: present ? "Présent" : "Absent",
       address: val("address"), music: present ? val("music") : "", question: val("question"),
     });
-    ids.forEach(id => { body.set(id + "_name", val(id + "_name")); if (present) body.set(id + "_diet", diet(id)); });
-    body.set("kids", kidIds.map(id => val(id + "_name") + " (" + diet(id) + ")").join(" ; "));
+    ids.forEach(id => { body.set(id + "_first", val(id + "_first")); body.set(id + "_last", val(id + "_last")); if (present) body.set(id + "_diet", diet(id)); });
+    body.set("kids", kidIds.map(id => val(id + "_first") + " " + val(id + "_last") + " (" + diet(id) + ")").join(" ; "));
     body.set("kidCount", String(kidIds.length));
 
     const btn = document.getElementById("send");
