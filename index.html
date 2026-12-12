@@ -75,22 +75,33 @@ h1 i,.amp{font-family:Georgia,serif;font-weight:400;font-size:.65em;color:var(--
 
 /* rsvp */
 #reponse{background:var(--pink);padding:clamp(64px,8vw,80px) clamp(28px,5vw,48px)}
-#reponse .wrap{max-width:1034px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,64px);align-items:start}
-#reponse .big{font-size:clamp(2.5rem,6vw,5rem);max-width:9ch}
-#reponse .intro{margin-top:20px;max-width:32rem}
-form{background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(20px,3vw,28px);display:grid;gap:16px}
+#reponse .wrap{max-width:1034px}
+#reponse .big{font-size:clamp(2.5rem,6vw,5rem)}
+#reponse .intro{margin-top:20px;max-width:36rem}
+form{margin-top:32px;background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(20px,4vw,40px)}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,4vw,40px)}
+.full{grid-column:1/-1}
 fieldset{border:0;margin:0;padding:0}
-legend,.field{font-weight:600;}
+legend,.field{font-weight:600}
 legend{margin-bottom:8px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #333a198c;cursor:pointer}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #333a198c;cursor:pointer;font-weight:400}
 .opts label:has(:checked){background:var(--moss);color:var(--cream)}
 .opts input{accent-color:var(--lime)}
 .field{display:grid;gap:4px}
 .field input,.field textarea{min-height:48px;width:100%;border-radius:16px;border:1px solid #333a198c;background:var(--paper);padding:0 16px;font:400 16px Inter,sans-serif;color:var(--wine)}
 .field textarea{padding:12px 16px;min-height:72px;resize:vertical}
-form button{min-height:48px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:700 16px Inter,sans-serif;cursor:pointer}
-form button:hover{background:#d9e35a}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.person{display:grid;align-content:start;gap:14px;padding:18px;border-radius:20px;background:#fff1fb;border:1px solid #52103222}
+.person h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.person .rm{min-height:36px;padding:0 12px;border:1px solid #52103255;border-radius:999px;background:none;color:var(--wine);font:500 13px Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.add{justify-self:start;min-height:44px;margin-top:12px;padding:0 18px;border:1.5px dashed var(--wine);border-radius:999px;background:none;color:var(--wine);font:600 15px Inter,sans-serif;cursor:pointer}
+.add:hover,.person .rm:hover{background:var(--pink)}
+.bad input:not([type=radio]),.bad textarea{border-color:#a1123f;border-width:2px}
+#send{min-height:52px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:700 16px Inter,sans-serif;cursor:pointer}
+#send:hover{background:#d9e35a}
+#send:disabled{cursor:wait;opacity:.7}
+@media (max-width:700px){#fields{grid-template-columns:minmax(0,1fr)}}
 .status{text-align:center;font-weight:600;min-height:1.5em}
 .status.err{color:#a1123f}
 
@@ -126,7 +137,7 @@ footer p{margin-top:12px}
 footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
 
 @media (max-width:767px){
-  #date .wrap,#reponse .wrap{grid-template-columns:minmax(0,1fr)}
+  #date .wrap{grid-template-columns:minmax(0,1fr)}
   #date .wrap>div:first-child{text-align:center}
   h1 span{justify-content:center}
   .cal{margin-inline:auto}
@@ -184,37 +195,38 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
 
 <section id="reponse">
   <div class="wrap">
-    <div>
-      <p class="kick">02 / Répondez s’il vous plaît</p>
-      <h2 class="big">Vous serez de la partie ?</h2>
-      <p class="intro">On aurait bien besoin que chacun réponde à ce bref questionnaire pour nous aider à organiser cette journée !</p>
-    </div>
+    <p class="kick">02 / Répondez s’il vous plaît</p>
+    <h2 class="big">Vous serez de la partie&nbsp;?</h2>
+    <p class="intro">On aurait bien besoin que chacun réponde à ce bref questionnaire pour nous aider à organiser cette journée&nbsp;!</p>
     <form id="form" novalidate>
-      <div id="fields" style="display:grid;gap:16px">
-        <fieldset><legend>Vous êtes ?</legend>
+      <div id="fields">
+        <fieldset id="f-party"><legend>Vous êtes&nbsp;?</legend>
           <div class="opts">
             <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
-            <label><input type="radio" name="partySize" value="2"> Un couple</label>
+            <label><input type="radio" name="partySize" value="2"> En couple</label>
           </div>
         </fieldset>
-        <label class="field">Nom, prénom<input id="guest" name="guest" autocomplete="name" maxlength="100"></label>
-        <label class="field">Adresse postale<textarea name="address" autocomplete="street-address" rows="2" maxlength="300"></textarea></label>
-        <fieldset><legend>Pensez-vous pouvoir venir ?</legend>
+        <fieldset id="f-come"><legend>Pensez-vous pouvoir venir&nbsp;?</legend>
           <div class="opts">
-            <label><input type="radio" name="intention" value="Présent"> Présent</label>
-            <label><input type="radio" name="intention" value="Impossible"> Impossible</label>
+            <label><input type="radio" name="intention" value="Présent"> <span id="lbl-yes">Je serai là</span></label>
+            <label><input type="radio" name="intention" value="Absent"> <span id="lbl-no">Je ne pourrai pas venir</span></label>
           </div>
         </fieldset>
-        <fieldset><legend>Régime alimentaire particulier ?</legend>
+        <div class="people full" id="adults"></div>
+        <fieldset class="full present-only" id="f-kids"><legend>Des enfants vous accompagnent&nbsp;?</legend>
           <div class="opts">
-            <label><input type="radio" name="diet" value="Non"> Non</label>
-            <label><input type="radio" name="diet" value="Végétarien"> Végétarien</label>
-            <label><input type="radio" name="diet" value="Allergie"> Allergie</label>
+            <label><input type="radio" name="hasKids" value="non"> Non</label>
+            <label><input type="radio" name="hasKids" value="oui"> Oui</label>
           </div>
-          <label class="field" id="allergy-f" hidden style="margin-top:10px">Précisez l’allergie<input name="allergy" maxlength="200"></label>
+          <div id="kids-box" hidden>
+            <div class="people" id="kids" style="margin-top:14px"></div>
+            <button type="button" class="add" id="add-kid">+ Ajouter un enfant</button>
+          </div>
         </fieldset>
-        <label class="field">La musique que vous voulez entendre<input name="music" maxlength="200"></label>
-        <button type="submit">Soumettre</button>
+        <label class="field"><span>Adresse postale <span style="font-weight:400">(pour le faire-part)</span></span><textarea name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea></label>
+        <label class="field present-only">La musique que vous voulez entendre<textarea name="music" rows="3" maxlength="200"></textarea></label>
+        <label class="field full"><span>Une question, un petit mot&nbsp;? <span style="font-weight:400">(facultatif)</span></span><textarea name="question" rows="3" maxlength="1000"></textarea></label>
+        <button type="submit" id="send" class="full">Envoyer ma réponse</button>
       </div>
       <p class="status" id="status" role="status"></p>
     </form>
@@ -286,29 +298,94 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbxhK896--EUwJIf12wzF9pau6rFnI-LhwmvtKe2_BFqa8x2VUscUIt_DFNyjzOjiFOQhQ/exec";
 
   const form = document.getElementById("form"), status = document.getElementById("status");
-  const allergyF = document.getElementById("allergy-f");
-  form.addEventListener("change", () => { allergyF.hidden = form.diet.value !== "Allergie"; });
+  const adults = document.getElementById("adults"), kids = document.getElementById("kids");
+  const kidsBox = document.getElementById("kids-box"), addKid = document.getElementById("add-kid");
+  const MAX_KIDS = 4;
+  let kidSeq = 0;
+
+  const person = (id, title, removable) => {
+    const el = document.createElement("div");
+    el.className = "person"; el.dataset.id = id;
+    el.innerHTML = `<h3><span>${title}</span>${removable ? '<button type="button" class="rm">Retirer</button>' : ""}</h3>
+      <label class="field">Prénom, nom<input name="${id}_name" maxlength="100" autocomplete="off"></label>
+      <fieldset class="present-only"><legend>Régime alimentaire</legend>
+        <div class="opts">
+          <label><input type="radio" name="${id}_diet" value="Aucun"> Aucun</label>
+          <label><input type="radio" name="${id}_diet" value="Végétarien"> Végétarien</label>
+          <label><input type="radio" name="${id}_diet" value="Allergie"> Allergie</label>
+        </div>
+        <label class="field" data-allergy hidden style="margin-top:10px">Précisez l’allergie<input name="${id}_allergy" maxlength="200"></label>
+      </fieldset>`;
+    return el;
+  };
+  adults.append(person("p1", "Vous", false));
+
+  const renumberKids = () => [...kids.children].forEach((k, i) => k.querySelector("h3 span").textContent = "Enfant " + (i + 1));
+  const newKid = () => { kids.append(person("k" + (++kidSeq), "", kids.children.length > 0)); renumberKids(); refresh(); };
+  addKid.addEventListener("click", () => { newKid(); kids.lastElementChild.querySelector("input").focus(); });
+  kids.addEventListener("click", e => { const b = e.target.closest(".rm"); if (b) { b.closest(".person").remove(); renumberKids(); refresh(); } });
+
+  const refresh = () => {
+    const couple = form.partySize.value === "2", absent = form.intention.value === "Absent";
+    const p2 = adults.querySelector('[data-id="p2"]');
+    if (couple && !p2) adults.append(person("p2", "Votre conjoint(e)", false));
+    if (!couple && p2) p2.remove();
+    adults.querySelector('[data-id="p1"] h3 span').textContent = couple ? "Personne 1" : "Vous";
+    if (couple) adults.querySelector('[data-id="p2"] h3 span').textContent = "Personne 2";
+    document.getElementById("lbl-yes").textContent = couple ? "Nous serons là" : "Je serai là";
+    document.getElementById("lbl-no").textContent = couple ? "Nous ne pourrons pas venir" : "Je ne pourrai pas venir";
+    document.querySelectorAll(".present-only").forEach(el => el.hidden = absent);
+    const withKids = form.hasKids.value === "oui";
+    kidsBox.hidden = !withKids;
+    if (withKids && !kids.children.length) newKid();
+    addKid.hidden = kids.children.length >= MAX_KIDS;
+    form.querySelectorAll(".person").forEach(pp => {
+      const id = pp.dataset.id, d = form.querySelector(`input[name="${id}_diet"]:checked`);
+      pp.querySelector("[data-allergy]").hidden = !d || d.value !== "Allergie";
+    });
+  };
+  form.addEventListener("change", e => { e.target.closest(".bad")?.classList.remove("bad"); if (!form.querySelector(".bad")) status.textContent = ""; refresh(); });
+  form.addEventListener("input", e => e.target.closest(".bad")?.classList.remove("bad"));
+  refresh();
+
+  const val = n => (form.querySelector(`[name="${n}"]`)?.value || "").trim();
+  const diet = id => { const d = form.querySelector(`input[name="${id}_diet"]:checked`)?.value || "Aucun";
+    return d === "Allergie" ? "Allergie : " + (val(id + "_allergy") || "à préciser") : d; };
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const guest = form.guest.value.trim(), size = form.partySize.value, intent = form.intention.value;
-    if (!size || guest.length < 2 || !intent) {
+    form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+    const couple = form.partySize.value === "2", present = form.intention.value === "Présent";
+    const ids = couple ? ["p1", "p2"] : ["p1"];
+    const kidIds = present && form.hasKids.value === "oui" ? [...kids.children].map(k => k.dataset.id) : [];
+    const bad = [];
+    if (!form.partySize.value) bad.push(document.getElementById("f-party"));
+    if (!form.intention.value) bad.push(document.getElementById("f-come"));
+    if (present && !form.hasKids.value) bad.push(document.getElementById("f-kids"));
+    [...ids, ...kidIds].forEach(id => { if (val(id + "_name").length < 2) bad.push(form.querySelector(`[name="${id}_name"]`).closest(".field")); });
+    if (bad.length) {
+      bad.forEach(x => x.classList.add("bad"));
       status.className = "status err";
-      status.textContent = "Vérifiez votre nom et vos choix.";
+      status.textContent = "Il manque quelques réponses : regardez les champs en rouge.";
+      (bad[0].querySelector("input,textarea") || bad[0]).focus();
       return;
     }
-    if (!ENDPOINT) {
-      status.className = "status err";
-      status.textContent = "Le formulaire n’est pas encore ouvert. Revenez bientôt !";
-      return;
-    }
-    const btn = form.querySelector("[type=submit]");
+    const body = new URLSearchParams({
+      partySize: couple ? "2" : "1", intention: present ? "Présent" : "Absent",
+      address: val("address"), music: present ? val("music") : "", question: val("question"),
+    });
+    ids.forEach(id => { body.set(id + "_name", val(id + "_name")); if (present) body.set(id + "_diet", diet(id)); });
+    body.set("kids", kidIds.map(id => val(id + "_name") + " (" + diet(id) + ")").join(" ; "));
+    body.set("kidCount", String(kidIds.length));
+
+    const btn = document.getElementById("send");
     btn.disabled = true; btn.textContent = "Envoi…";
     status.className = "status"; status.textContent = "";
-    const body = new URLSearchParams(new FormData(form));
     try {
       await fetch(ENDPOINT, {method: "POST", mode: "no-cors", body});
       document.getElementById("fields").hidden = true;
-      status.textContent = intent === "Présent" ? "Merci ! On a hâte de faire la fête avec vous." : "Merci d’avoir répondu, vous allez nous manquer.";
+      status.textContent = present ? "Merci ! On a hâte de faire la fête avec vous." : "Merci d’avoir répondu, vous allez nous manquer.";
+      status.scrollIntoView({block: "center"});
     } catch {
       btn.disabled = false; btn.textContent = "Réessayer";
       status.className = "status err";
