@@ -156,12 +156,12 @@ fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 
 /* faq */
 .faq{display:grid;gap:16px;max-width:640px;margin-top:32px}
-.faq details{background:var(--lime);border-radius:8px;border:1px solid transparent}
-.faq details[open]{background:var(--pink2);border-color:var(--wine)}
+.faq details{background:var(--lime);border-radius:8px;border:1px solid transparent;transition:background-color .3s,border-color .3s}
+.faq details[open]:not(.closing){background:var(--pink2);border-color:var(--wine)}
 .faq summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;font-weight:600;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none}
-.faq details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.faq details[open]:not(.closing) summary::after{transform:translateY(2px) rotate(-135deg)}
 .faq p{padding:0 16px 16px;line-height:1.4;color:var(--wine)}
 
 footer{padding:48px clamp(28px,5vw,48px)}
@@ -302,10 +302,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   <h2 class="big">FAQ</h2>
   <p class="intro">Toutes les infos pratiques.</p>
   <div class="faq">
-    <details name="faq"><summary>Est-ce possible de dormir en tente ?</summary><p>Des hébergements sont disponibles à Loctudy, l’Île-Tudy et Pont-l’Abbé. Les informations définitives suivront avec le faire-part.</p></details>
-    <details name="faq"><summary>Y a-t-il un parking sur le lieu ?</summary><p>Les indications précises de stationnement et d’accès seront communiquées avec l’invitation officielle.</p></details>
-    <details name="faq"><summary>Y a-t-il un code vestimentaire ?</summary><p>Le dress code sera précisé plus tard, avec le faire-part.</p></details>
-    <details name="faq" open><summary>Peut-on venir avec nos enfants ?</summary><p>Bien sûr, vos enfants sont les bienvenus ! Mais aucun service de garde ne sera prévu, à vous de choisir si vous souhaitez profiter de cette journée en famille ou vous offrir une parenthèse en amoureux !</p></details>
+    <details><summary>Est-ce possible de dormir en tente ?</summary><p>Des hébergements sont disponibles à Loctudy, l’Île-Tudy et Pont-l’Abbé. Les informations définitives suivront avec le faire-part.</p></details>
+    <details><summary>Y a-t-il un parking sur le lieu ?</summary><p>Les indications précises de stationnement et d’accès seront communiquées avec l’invitation officielle.</p></details>
+    <details><summary>Y a-t-il un code vestimentaire ?</summary><p>Le dress code sera précisé plus tard, avec le faire-part.</p></details>
+    <details open><summary>Peut-on venir avec nos enfants ?</summary><p>Bien sûr, vos enfants sont les bienvenus ! Mais aucun service de garde ne sera prévu, à vous de choisir si vous souhaitez profiter de cette journée en famille ou vous offrir une parenthèse en amoureux !</p></details>
   </div>
 </section>
 
@@ -468,9 +468,30 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     }
   });
 }
-  // FAQ : une seule question ouverte à la fois (secours si l'attribut name n'est pas géré)
-  const faqs = document.querySelectorAll('.faq details');
-  faqs.forEach(d => d.addEventListener("toggle", () => { if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
+  // FAQ : ouverture/fermeture en douceur, une seule question ouverte à la fois
+  const faqs = [...document.querySelectorAll(".faq details")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const slide = (d, open) => {
+    if (d._anim) d._anim.cancel();
+    const p = d.querySelector("p");
+    if (calm.matches) { d.open = open; d.classList.remove("closing"); return; }
+    const from = d.offsetHeight;
+    if (open) { d.classList.remove("closing"); d.open = true; } else d.classList.add("closing");
+    const to = open ? d.offsetHeight : d.querySelector("summary").offsetHeight + d.offsetHeight - d.clientHeight;
+    d.style.overflow = "hidden";
+    const ease = open ? "cubic-bezier(.25,.8,.25,1)" : "cubic-bezier(.4,0,.6,1)";
+    d._anim = d.animate({height: [from + "px", to + "px"]}, {duration: open ? 380 : 280, easing: ease});
+    p.animate(open ? {opacity: [0, 1], transform: ["translateY(-6px)", "none"]} : {opacity: [1, 0]},
+              {duration: open ? 380 : 180, easing: "ease-out", delay: open ? 60 : 0, fill: "backwards"});
+    d._anim.onfinish = () => { if (!open) { d.open = false; d.classList.remove("closing"); } d.style.overflow = ""; d._anim = null; };
+    d._anim.oncancel = () => { d.style.overflow = ""; };
+  };
+  faqs.forEach(d => d.querySelector("summary").addEventListener("click", e => {
+    e.preventDefault();
+    const opening = !d.open || d.classList.contains("closing");
+    if (opening) faqs.forEach(o => { if (o !== d && o.open && !o.classList.contains("closing")) slide(o, false); });
+    slide(d, opening);
+  }));
 </script>
 </body>
 </html>
