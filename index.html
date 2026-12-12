@@ -200,16 +200,16 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     <p class="intro">On aurait bien besoin que chacun réponde à ce bref questionnaire pour nous aider à organiser cette journée&nbsp;!</p>
     <form id="form" novalidate>
       <div id="fields">
-        <fieldset id="f-party"><legend>Vous êtes&nbsp;?</legend>
-          <div class="opts">
-            <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
-            <label><input type="radio" name="partySize" value="2"> En couple</label>
-          </div>
-        </fieldset>
         <fieldset id="f-come"><legend>Pensez-vous pouvoir venir&nbsp;?</legend>
           <div class="opts">
             <label><input type="radio" name="intention" value="Présent"> <span id="lbl-yes">Je serai là</span></label>
             <label><input type="radio" name="intention" value="Absent"> <span id="lbl-no">Je ne pourrai pas venir</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="f-party"><legend>Vous êtes&nbsp;?</legend>
+          <div class="opts">
+            <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
+            <label><input type="radio" name="partySize" value="2"> En couple</label>
           </div>
         </fieldset>
         <div class="people full" id="adults"></div>
@@ -359,8 +359,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     const ids = couple ? ["p1", "p2"] : ["p1"];
     const kidIds = present && form.hasKids.value === "oui" ? [...kids.children].map(k => k.dataset.id) : [];
     const bad = [];
-    if (!form.partySize.value) bad.push(document.getElementById("f-party"));
     if (!form.intention.value) bad.push(document.getElementById("f-come"));
+    if (!form.partySize.value) bad.push(document.getElementById("f-party"));
     if (present && !form.hasKids.value) bad.push(document.getElementById("f-kids"));
     [...ids, ...kidIds].forEach(id => { if (val(id + "_name").length < 2) bad.push(form.querySelector(`[name="${id}_name"]`).closest(".field")); });
     if (bad.length) {
