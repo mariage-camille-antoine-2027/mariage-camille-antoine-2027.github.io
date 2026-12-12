@@ -258,7 +258,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
         </div>
         <div class="step-f" id="s-more" hidden>
           <h3><i>3</i>Derniers détails</h3>
-          <div class="two">
+          <div class="two present-only">
             <label class="inp">Adresse postale <small>Pour vous envoyer le faire-part</small><textarea name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea></label>
             <label class="inp present-only">Une chanson pour la soirée <small>Celle qui vous fera danser</small><textarea name="music" rows="3" maxlength="200"></textarea></label>
           </div>
@@ -420,7 +420,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     }
     const body = new URLSearchParams({
       partySize: couple ? "2" : "1", intention: present ? "Présent" : "Absent",
-      address: val("address"), music: present ? val("music") : "", question: val("question"),
+      address: present ? val("address") : "", music: present ? val("music") : "", question: val("question"),
     });
     ids.forEach(id => { body.set(id + "_first", val(id + "_first")); body.set(id + "_last", val(id + "_last")); if (present) body.set(id + "_diet", diet(id)); });
     body.set("kids", kidIds.map(id => val(id + "_first") + " " + val(id + "_last") + " (" + diet(id) + ")").join(" ; "));
