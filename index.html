@@ -28,7 +28,7 @@ a{color:inherit}
 .pill:hover{background:#f4f8ab}
 
 /* header */
-header{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:background-color .35s,box-shadow .35s,border-color .35s}
+header{position:sticky;top:0;z-index:50;background:var(--moss);border-bottom:1px solid transparent;transition:background-color .35s,box-shadow .35s,border-color .35s}
 header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(20px,4vw,40px)}
 /* menu collé en haut, en verre dépoli dès qu'on descend (mêmes réglages que les cartes de la FAQ) */
 header.stuck{background:rgba(255,250,238,.62);border-bottom-color:rgba(255,255,255,.75);
@@ -539,7 +539,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     tick = false;
     hdr.classList.toggle("stuck", scrollY > 8);
     const under = at(hdr.getBoundingClientRect().bottom - 20);
-    hdr.classList.toggle("dark", scrollY > 8 && !!under && DARK.includes(under.id));
+    hdr.classList.toggle("dark", scrollY <= 8 || (!!under && DARK.includes(under.id)));
     const cur = at(innerHeight * .45);
     links.forEach(a => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id));
   }); };
