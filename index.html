@@ -61,17 +61,26 @@ h1 i,.amp{font-family:Georgia,serif;font-weight:400;font-size:.65em;color:var(--
 .sec .intro{margin-top:20px;max-width:36rem}
 #venir{max-width:none;padding-inline:0}
 #venir>.head{max-width:1130px;margin:0 auto;padding:0 clamp(28px,5vw,48px)}
-.track{display:flex;gap:clamp(16px,2.5vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding:0 max(clamp(28px,5vw,48px),calc((100vw - 1130px)/2 + 48px)) 12px;scroll-padding-inline:max(clamp(28px,5vw,48px),calc((100vw - 1130px)/2 + 48px));scrollbar-width:thin;scrollbar-color:var(--wine) transparent}
-.step{flex:0 0 min(80vw,440px);scroll-snap-align:start;margin:0}
-.step img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;border-radius:4px;background:var(--blush)}
-.step .cap{display:flex;align-items:flex-start;gap:14px;margin-top:-22px;position:relative}
-.step .tag{flex:none;padding:4px 16px;font-size:clamp(2rem,4vw,48px);margin-left:-6px}
-.step .txt{padding-top:30px;font-size:14px;line-height:1.35}
-.step b{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
-.arrows{display:flex;gap:10px;justify-content:flex-end;max-width:1130px;margin:20px auto 0;padding:0 clamp(28px,5vw,48px)}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:600 20px Inter,sans-serif;cursor:pointer}
-.arrows button:hover{background:var(--pink)}
-.arrows button:disabled{opacity:.3;cursor:default;background:transparent}
+/* programme : frise chronologique (3 colonnes sur ordinateur, verticale sur mobile) */
+.tl{list-style:none;margin:40px auto 0;padding:0;max-width:1130px;padding-inline:clamp(28px,5vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);position:relative}
+.tl::before{content:"";position:absolute;top:27px;left:clamp(28px,5vw,48px);right:clamp(28px,5vw,48px);border-top:2px dashed #52103240}
+.tl li{position:relative;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.tl li:nth-child(2){transition-delay:.15s}.tl li:nth-child(3){transition-delay:.3s}
+.tl.in li{opacity:1;transform:none}
+.tl .at{display:flex;align-items:center;gap:12px;height:56px}
+.tl .at::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 5px var(--paper),0 0 0 6px #52103240}
+.tl .tag{padding:4px 16px;font-size:clamp(1.8rem,3vw,40px)}
+.tl .ph{margin-top:18px;border-radius:16px;overflow:hidden;background:var(--blush);box-shadow:0 18px 40px -22px rgba(82,16,50,.45)}
+.tl img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tl li:hover img{transform:scale(1.04)}
+.tl h3{margin:18px 0 0;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+.tl p{margin:6px 0 0;font-size:15px;line-height:1.4}
+@media (max-width:760px){
+  .tl{grid-template-columns:minmax(0,1fr);gap:40px;padding-left:calc(clamp(28px,5vw,48px) + 30px)}
+  .tl::before{top:28px;bottom:40px;left:calc(clamp(28px,5vw,48px) + 6px);right:auto;border-top:0;border-left:2px dashed #52103240}
+  .tl .at::before{position:absolute;left:-30px;top:21px}
+}
+@media (prefers-reduced-motion:reduce){.tl li{opacity:1;transform:none;transition:none}.tl img{transition:none}}
 
 /* rsvp */
 #reponse{background:var(--pink);padding:clamp(64px,8vw,80px) clamp(28px,5vw,48px)}
@@ -234,12 +243,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     <h2 class="big" id="prog-t">RDV à Loctudy</h2>
     <p class="intro">On se retrouve au Pays bigouden.</p>
   </div>
-  <div class="track" id="track" tabindex="0" aria-label="Les étapes de la journée, faites défiler">
-    <figure class="step"><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy et sa chapelle" width="1100" height="651"><figcaption class="cap"><span class="tag">16h</span><span class="txt"><b>Église Saint-Tudy • Loctudy</b>Pour une célébration religieuse</span></figcaption></figure>
-    <figure class="step"><img src="img/kerenez.jpg" alt="Le jardin et la serre du Domaine de Kerenez face à la mer" width="1100" height="631" loading="lazy"><figcaption class="cap"><span class="tag">17h30</span><span class="txt"><b>Domaine de Kerenez • Front de mer</b>Cocktail au domaine, les pieds dans l’eau</span></figcaption></figure>
-    <figure class="step"><img src="img/diner.jpg" alt="Les bananiers du jardin et la salle de réception vitrée" width="1100" height="732" loading="lazy"><figcaption class="cap"><span class="tag">20h</span><span class="txt"><b>Domaine de Kerenez • Salle de réception</b>Dîner placé et soirée</span></figcaption></figure>
-  </div>
-  <div class="arrows"><button type="button" id="prev" aria-label="Étape précédente">←</button><button type="button" id="next" aria-label="Étape suivante">→</button></div>
+  <ol class="tl" id="tl">
+    <li><div class="at"><span class="tag">16h</span></div><div class="ph"><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy et sa chapelle" width="1100" height="651" loading="lazy"></div><h3>Église Saint-Tudy • Loctudy</h3><p>Pour une célébration religieuse</p></li>
+    <li><div class="at"><span class="tag">17h30</span></div><div class="ph"><img src="img/kerenez.jpg" alt="Le jardin et la serre du Domaine de Kerenez face à la mer" width="1100" height="631" loading="lazy"></div><h3>Domaine de Kerenez • Front de mer</h3><p>Cocktail au domaine, les pieds dans l’eau</p></li>
+    <li><div class="at"><span class="tag">20h</span></div><div class="ph"><img src="img/diner.jpg" alt="Les bananiers du jardin et la salle de réception vitrée" width="1100" height="732" loading="lazy"></div><h3>Domaine de Kerenez • Salle de réception</h3><p>Dîner placé et soirée</p></li>
+  </ol>
 </section>
 
 <section id="reponse">
@@ -340,17 +348,12 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   const g = document.getElementById("gcal");
   g.href = "https://calendar.google.com/calendar/render?" + q; g.target = "_blank"; g.rel = "noopener";
 
-  const track = document.getElementById("track"), prev = document.getElementById("prev"), next = document.getElementById("next");
-  const steps = [...track.children];
-  const cur = () => { const x = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingInlineStart || 0);
-    let best = 0, d = 1e9; steps.forEach((el, i) => { const v = Math.abs(el.getBoundingClientRect().left - x); if (v < d) { d = v; best = i; } }); return best; };
-  const go = i => steps[Math.max(0, Math.min(steps.length - 1, i))].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"});
-  const upd = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
-  prev.addEventListener("click", () => go(cur() - 1));
-  next.addEventListener("click", () => go(cur() + 1));
-  track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); } });
-  track.addEventListener("scroll", upd, {passive: true});
-  const tro = new ResizeObserver(upd); tro.observe(track);
+  // Programme : les étapes apparaissent l’une après l’autre quand la frise arrive à l’écran
+  const tl = document.getElementById("tl");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { tl.classList.add("in"); io.disconnect(); } }, {threshold: .2});
+    io.observe(tl);
+  } else tl.classList.add("in");
 
   // ——— À configurer : URL de l’application Web Google Apps Script ———
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbxhK896--EUwJIf12wzF9pau6rFnI-LhwmvtKe2_BFqa8x2VUscUIt_DFNyjzOjiFOQhQ/exec";
