@@ -115,7 +115,7 @@ legend{padding:0}
 .inp textarea{display:block;padding:13px 14px;min-height:48px;height:48px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
 .inp input:focus,.inp textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px #ffd4fcaa}
 .ph input::placeholder{color:#333a1980}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:6px 6px 6px 16px;border-radius:14px;background:#5210320d;cursor:pointer;font-size:15px;font-weight:600;color:var(--wine)}
+.switch{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;min-height:44px;padding:6px 18px 6px 6px;border-radius:14px;background:#5210320d;cursor:pointer;font-size:15px;font-weight:600;color:var(--wine)}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
 .switch i{flex:none;position:relative;width:52px;height:30px;border-radius:999px;background:#5210323d;transition:background .2s}
 .switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
@@ -246,7 +246,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
           <h3><i>2</i><span id="who-title">Qui vient&nbsp;?</span></h3>
           <div class="who" id="adults"></div>
           <div class="present-only" id="f-kids">
-            <label class="switch"><span>Des enfants vous accompagnent&nbsp;?</span><input type="checkbox" name="hasKids" role="switch"><i aria-hidden="true"></i></label>
+            <label class="switch"><input type="checkbox" name="hasKids" role="switch"><i aria-hidden="true"></i><span>Nous venons en famille</span></label>
             <div id="kids-box" hidden>
               <div class="who" id="kids" style="margin-top:8px"></div>
               <button type="button" class="add" id="add-kid">+ Ajouter un autre enfant</button>
