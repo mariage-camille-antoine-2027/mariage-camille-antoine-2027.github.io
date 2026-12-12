@@ -115,6 +115,13 @@ legend{padding:0}
 .inp textarea{display:block;padding:13px 14px;min-height:48px;height:48px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
 .inp input:focus,.inp textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px #ffd4fcaa}
 .ph input::placeholder{color:#333a1980}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:6px 6px 6px 16px;border-radius:14px;background:#5210320d;cursor:pointer;font-size:15px;font-weight:600;color:var(--wine)}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch i{flex:none;position:relative;width:52px;height:30px;border-radius:999px;background:#5210323d;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.switch input:checked+i{background:var(--moss)}
+.switch input:checked+i::after{transform:translateX(22px)}
+.switch:has(:focus-visible){outline:2px solid #8a2458;outline-offset:2px}
 .add{justify-self:start;margin-top:4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--wine);font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .bad input:not([type=radio]),.bad textarea{border-color:#a1123f;box-shadow:0 0 0 3px #a1123f22}
@@ -238,16 +245,13 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
         <div class="step-f" id="s-who" hidden>
           <h3><i>2</i><span id="who-title">Qui vient&nbsp;?</span></h3>
           <div class="who" id="adults"></div>
-          <fieldset class="q present-only" id="f-kids" style="padding-top:8px"><legend>Des enfants vous accompagnent&nbsp;?</legend>
-            <div class="choice">
-              <label><input type="radio" name="hasKids" value="non">Non</label>
-              <label><input type="radio" name="hasKids" value="oui">Oui</label>
-            </div>
+          <div class="present-only" id="f-kids">
+            <label class="switch"><span>Des enfants vous accompagnent&nbsp;?</span><input type="checkbox" name="hasKids" role="switch"><i aria-hidden="true"></i></label>
             <div id="kids-box" hidden>
               <div class="who" id="kids" style="margin-top:8px"></div>
               <button type="button" class="add" id="add-kid">+ Ajouter un autre enfant</button>
             </div>
-          </fieldset>
+          </div>
         </div>
         <div class="step-f" id="s-more" hidden>
           <h3><i>3</i>Derniers détails</h3>
@@ -376,7 +380,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     if (couple) adults.querySelector('[data-id="p2"] .tagp span').textContent = "Personne 2";
     document.getElementById("who-title").textContent = absent ? "Qui nous répond\u00a0?" : "Qui vient\u00a0?";
     document.querySelectorAll(".present-only").forEach(el => el.hidden = absent);
-    const withKids = form.hasKids.value === "oui";
+    const withKids = form.hasKids.checked;
     kidsBox.hidden = !withKids;
     if (withKids && !kids.children.length) newKid();
     addKid.hidden = kids.children.length >= MAX_KIDS;
@@ -400,10 +404,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
     const a = form.answer.value, couple = a.startsWith("2"), present = a.endsWith("yes");
     const ids = couple ? ["p1", "p2"] : ["p1"];
-    const kidIds = present && form.hasKids.value === "oui" ? [...kids.children].map(k => k.dataset.id) : [];
+    const kidIds = present && form.hasKids.checked ? [...kids.children].map(k => k.dataset.id) : [];
     const bad = [];
     if (!a) bad.push(document.getElementById("f-come"));
-    if (present && !form.hasKids.value) bad.push(document.getElementById("f-kids"));
     [...ids, ...kidIds].forEach(id => ["first", "last"].forEach(k => { if (!val(id + "_" + k)) bad.push(form.querySelector(`[name="${id}_${k}"]`).closest(".inp")); }));
     if (bad.length) {
       bad.forEach(x => x.classList.add("bad"));
