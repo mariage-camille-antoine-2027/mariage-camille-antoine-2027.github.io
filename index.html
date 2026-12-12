@@ -177,11 +177,11 @@ fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 .pola:nth-child(1){left:12%;top:4%;transform:rotate(-4deg)}
 .pola:nth-child(2){right:8%;top:22%;transform:rotate(15deg)}
 .deco{position:absolute;height:auto}
-.story{max-width:820px;margin:0 auto}
+.story{max-width:1034px;margin:0 auto}
 .story .kick{margin-top:32px}
-.story .big{text-align:center;color:var(--pink2)}
-.story .txt{margin:32px auto 0;max-width:640px;display:grid;gap:16px;font-family:"EB Garamond",Georgia,serif;font-size:16px;line-height:1.55}
-.story .pill{display:flex;width:fit-content;margin:40px auto 0;min-height:44px;color:var(--wine)}
+.story .big{color:var(--pink2);white-space:nowrap;font-size:min(clamp(2.5rem,7vw,84px),calc((100vw - 2 * clamp(28px,5vw,48px)) / 10.9))}
+.story .txt{margin:32px 0 0;max-width:640px;display:grid;gap:16px;font-family:"EB Garamond",Georgia,serif;font-size:16px;line-height:1.55}
+.story .pill{display:flex;width:fit-content;margin:40px 0 0;min-height:44px;color:var(--wine)}
 
 /* faq : cartes en verre dépoli sur un fond de couleurs floues */
 #faq{position:relative;isolation:isolate}
