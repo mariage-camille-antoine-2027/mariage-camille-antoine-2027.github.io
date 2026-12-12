@@ -114,8 +114,6 @@ legend{padding:0}
 .inp textarea{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.4}
 .inp input:focus,.inp textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px #ffd4fcaa}
 .ph input::placeholder{color:#333a1980}
-.kids-q{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:6px}
-.kids-q .lbl{font-size:15px;color:var(--wine)}
 .add{justify-self:start;margin-top:4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--wine);font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bad input:not([type=radio]),.bad textarea{border-color:#a1123f;box-shadow:0 0 0 3px #a1123f22}
@@ -233,8 +231,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
               <label><input type="radio" name="intention" value="Absent"><span id="lbl-no">Je ne pourrai pas venir</span></label>
             </div>
           </fieldset>
-          <fieldset class="q" id="f-party"><legend>Vous serez&nbsp;?</legend>
-            <div class="seg">
+          <fieldset class="q" id="f-party" hidden><legend>Vous serez&nbsp;?</legend>
+            <div class="choice">
               <label><input type="radio" name="partySize" value="1">Seul(e)</label>
               <label><input type="radio" name="partySize" value="2">En couple</label>
             </div>
@@ -243,12 +241,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
         <div class="step-f" id="s-who" hidden>
           <h3><i>2</i><span id="who-title">Qui vient&nbsp;?</span></h3>
           <div class="who" id="adults"></div>
-          <fieldset class="present-only" id="f-kids">
-            <div class="kids-q"><legend class="lbl">Des enfants vous accompagnent&nbsp;?</legend>
-              <div class="seg">
-                <label><input type="radio" name="hasKids" value="non">Non</label>
-                <label><input type="radio" name="hasKids" value="oui">Oui</label>
-              </div>
+          <fieldset class="q present-only" id="f-kids" style="padding-top:8px"><legend>Des enfants vous accompagnent&nbsp;?</legend>
+            <div class="choice">
+              <label><input type="radio" name="hasKids" value="non">Non</label>
+              <label><input type="radio" name="hasKids" value="oui">Oui</label>
             </div>
             <div id="kids-box" hidden>
               <div class="who" id="kids" style="margin-top:8px"></div>
@@ -372,6 +368,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   const refresh = () => {
     const couple = form.partySize.value === "2", absent = form.intention.value === "Absent";
     const ready = !!form.partySize.value && !!form.intention.value;
+    const fp = document.getElementById("f-party");
+    if (form.intention.value && fp.hidden) { fp.hidden = false; fp.classList.add("reveal"); }
     const sw = document.getElementById("s-who"), sm = document.getElementById("s-more");
     if (ready && sw.hidden) { sw.hidden = sm.hidden = false; sw.classList.add("reveal"); sm.classList.add("reveal"); }
     const p2 = adults.querySelector('[data-id="p2"]');
