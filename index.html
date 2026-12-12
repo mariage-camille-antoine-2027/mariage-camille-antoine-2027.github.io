@@ -14,7 +14,7 @@
 :root{--wine:#521032;--paper:#fff8e6;--moss:#333a19;--cream:#fff6ce;--lime:#e3ed72;--pink:#ffd4fc;--pink2:#ffd6fe;--blush:#e6e7cc}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 h1,h2,p,figure{margin:0}
@@ -28,11 +28,29 @@ a{color:inherit}
 .pill:hover{background:#f4f8ab}
 
 /* header */
-header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(20px,4vw,40px)}
+header{position:sticky;top:0;z-index:50;padding:0 clamp(8px,2vw,16px);transition:padding .35s cubic-bezier(.25,.8,.25,1)}
+header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(12px,3.2vw,32px);
+  border-radius:999px;border:1px solid transparent;transition:background-color .35s,box-shadow .35s,border-color .35s,margin .35s cubic-bezier(.25,.8,.25,1)}
+/* menu en verre dépoli dès qu'on descend (mêmes réglages que les cartes de la FAQ) */
+header.stuck{padding-top:10px}
+header.stuck .wrap{background:rgba(255,250,238,.62);border-color:rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -12px rgba(82,16,50,.28)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.stuck .wrap{background:rgba(255,248,230,.96)}}
+header.stuck.dark .wrap{background:rgba(40,46,18,.5);border-color:rgba(255,255,255,.18);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 30px -12px rgba(0,0,0,.45)}
+header.dark nav a{color:var(--cream)}
+header.dark nav a.on::after{background:var(--lime)}
+header .logo{position:relative}
+header .logo img{transition:opacity .35s}
+header .logo .lt{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0}
+header.dark .logo .lt{opacity:1}
+header.dark .logo .dk{opacity:0}
+header nav a{position:relative;transition:color .35s}
+header nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;border-radius:2px;background:var(--wine)}
 header a.logo{display:flex;align-items:center;min-height:44px}
 header nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,36px)}
 header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}
-header nav a:hover{text-decoration:underline}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
 #date{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px)}
@@ -209,7 +227,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#date" aria-label="Camille et Antoine, accueil"><img src="img/logo.svg" width="56" height="32" alt=""></a>
+    <a class="logo" href="#date" aria-label="Camille et Antoine, accueil"><img class="dk" src="img/logo.svg" width="56" height="32" alt=""><img class="lt" src="img/logo-clair.svg" width="56" height="32" alt=""></a>
     <nav aria-label="Navigation principale">
       <a href="#date">Accueil</a><a href="#venir">Le programme</a><a href="#reponse">RSVP</a>
     </nav>
@@ -511,6 +529,22 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     if (opening) faqs.forEach(o => { if (o !== d && o.open && !o.classList.contains("closing")) slide(o, false); });
     slide(d, opening);
   }));
+  // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous, lien de la section visible souligné
+  const hdr = document.querySelector("header");
+  const links = [...hdr.querySelectorAll("nav a")];
+  const secs = [...document.querySelectorAll("main section, body > section")];
+  const DARK = ["date", "histoire"];
+  const at = y => secs.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  let tick = false;
+  const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    tick = false;
+    hdr.classList.toggle("stuck", scrollY > 8);
+    const under = at(hdr.getBoundingClientRect().bottom - 20);
+    hdr.classList.toggle("dark", scrollY > 8 && !!under && DARK.includes(under.id));
+    const cur = at(innerHeight * .45);
+    links.forEach(a => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id));
+  }); };
+  addEventListener("scroll", onScroll, {passive: true}); addEventListener("resize", onScroll); onScroll();
 </script>
 </body>
 </html>
