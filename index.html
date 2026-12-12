@@ -271,7 +271,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
       <div id="thanks" hidden tabindex="-1">
         <div id="anim" aria-hidden="true"></div>
         <p class="t1">Merci&nbsp;!</p>
-        <p id="thanks-msg"></p>
+        <p id="thanks-msg">Votre réponse est bien arrivée, merci d’avoir pris le temps de nous répondre.</p>
       </div>
     </form>
   </div>
@@ -416,12 +416,12 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     return d === "Allergie" ? "Allergie : " + (val(id + "_allergy") || "à préciser") : d; };
 
   const loadScript = src => new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.append(sc); });
-  const playThanks = async kind => {
+  const playThanks = async () => {
     try {
       if (!window.lottie) await loadScript("js/lottie_light.min.js");
       if (!window.MERCI_ANIM) await loadScript("js/merci-anim.js");
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const anim = lottie.loadAnimation({container: document.getElementById("anim"), renderer: "svg", loop: false, autoplay: !still, animationData: MERCI_ANIM[kind]});
+      const anim = lottie.loadAnimation({container: document.getElementById("anim"), renderer: "svg", loop: false, autoplay: !still, animationData: MERCI_ANIM.merci});
       if (still) anim.addEventListener("DOMLoaded", () => anim.goToAndStop(anim.totalFrames - 1, true));
     } catch { document.getElementById("anim").remove(); }
   };
@@ -458,12 +458,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
       document.getElementById("fields").hidden = true;
       status.textContent = "";
       const th = document.getElementById("thanks");
-      document.getElementById("thanks-msg").textContent = present
-        ? "On a hâte de faire la fête avec vous !"
-        : "Merci d’avoir répondu, vous allez nous manquer.";
       th.hidden = false; th.classList.add("reveal");
       th.scrollIntoView({block: "center", behavior: "smooth"}); th.focus({preventScroll: true});
-      playThanks(present ? "yes" : "no");
+      playThanks();
     } catch {
       btn.disabled = false; btn.textContent = "Réessayer";
       status.className = "status err";
