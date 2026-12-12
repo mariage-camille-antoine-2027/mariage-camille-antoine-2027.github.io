@@ -78,31 +78,55 @@ h1 i,.amp{font-family:Georgia,serif;font-weight:400;font-size:.65em;color:var(--
 #reponse .wrap{max-width:1034px}
 #reponse .big{font-size:clamp(2.5rem,6vw,5rem)}
 #reponse .intro{margin-top:20px;max-width:36rem}
-form{margin-top:32px;background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(20px,4vw,40px)}
-#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,4vw,40px)}
-.full{grid-column:1/-1}
-fieldset{border:0;margin:0;padding:0}
-legend,.field{font-weight:600}
-legend{margin-bottom:8px;padding:0}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #333a198c;cursor:pointer;font-weight:400}
-.opts label:has(:checked){background:var(--moss);color:var(--cream)}
-.opts input{accent-color:var(--lime)}
-.field{display:grid;gap:4px}
-.field input,.field textarea{min-height:48px;width:100%;border-radius:16px;border:1px solid #333a198c;background:var(--paper);padding:0 16px;font:400 16px Inter,sans-serif;color:var(--wine)}
-.field textarea{padding:12px 16px;min-height:72px;resize:vertical}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.person{display:grid;align-content:start;gap:14px;padding:18px;border-radius:20px;background:#fff1fb;border:1px solid #52103222}
+form{margin-top:32px;background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(22px,5vw,56px)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.step-f{padding:28px 0;border-top:1px solid #5210321f;display:grid;gap:22px}
+.step-f:first-child{padding-top:0;border-top:0}
+.step-f>h3{margin:0;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.step-f>h3 i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pink);font-style:normal;font-size:15px;font-weight:900}
+.q{display:grid;gap:10px}
+.q>legend,.lbl{font-size:14px;font-weight:600;color:var(--moss);margin-bottom:10px}
+.lbl{margin:0}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice label,.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--wine);transition:background .15s,color .15s,border-color .15s}
+.choice label{min-height:64px;padding:10px 16px;border-radius:18px;border:1.5px solid #52103240;font-size:17px;font-weight:700}
+.choice input,.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice label:hover{border-color:var(--wine)}
+.choice label:has(:checked){background:var(--moss);border-color:var(--moss);color:var(--cream)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#5210320f;width:fit-content;max-width:100%}
+.seg label{min-height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500}
+.seg label:hover{background:#ffffffb0}
+.seg label:has(:checked){background:var(--wine);color:var(--paper);font-weight:600}
+.choice label:has(:focus-visible),.seg label:has(:focus-visible){outline:2px solid #8a2458;outline-offset:2px}
+.who{display:grid;gap:0}
+.person{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px 20px;padding:18px 0;border-top:1px dashed #52103230}
+.person:first-child{border-top:0;padding-top:4px}
+.person>.tagp{padding-top:13px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--moss);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.person .rm{padding:0;border:0;background:none;color:var(--wine);font:500 13px Inter,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;cursor:pointer}
+.person .body{display:grid;gap:12px}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.person h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.person .rm{min-height:36px;padding:0 12px;border:1px solid #52103255;border-radius:999px;background:none;color:var(--wine);font:500 13px Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
-.add{justify-self:start;min-height:44px;margin-top:12px;padding:0 18px;border:1.5px dashed var(--wine);border-radius:999px;background:none;color:var(--wine);font:600 15px Inter,sans-serif;cursor:pointer}
-.add:hover,.person .rm:hover{background:var(--pink)}
-.bad input:not([type=radio]),.bad textarea{border-color:#a1123f;border-width:2px}
-#send{min-height:52px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:700 16px Inter,sans-serif;cursor:pointer}
+.diet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.diet .lbl{font-weight:500;font-size:14px}
+.inp{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--moss)}
+.inp small{font-weight:400;color:#333a19b3}
+.inp input,.inp textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid #333a1933;background:#fff;padding:0 14px;font:400 16px Inter,sans-serif;color:var(--wine);transition:border-color .15s,box-shadow .15s}
+.inp textarea{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.4}
+.inp input:focus,.inp textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px #ffd4fcaa}
+.ph input::placeholder{color:#333a1980}
+.kids-q{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:6px}
+.kids-q .lbl{font-size:15px;color:var(--wine)}
+.add{justify-self:start;margin-top:4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--wine);font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bad input:not([type=radio]),.bad textarea{border-color:#a1123f;box-shadow:0 0 0 3px #a1123f22}
+fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
+#send{width:100%;min-height:56px;margin-top:8px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:800 17px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 #send:hover{background:#d9e35a}
 #send:disabled{cursor:wait;opacity:.7}
-@media (max-width:700px){#fields{grid-template-columns:minmax(0,1fr)}}
+.reveal{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:640px){.choice{grid-template-columns:minmax(0,1fr)}.diet .seg{display:grid;grid-template-columns:repeat(3,auto);border-radius:22px}.diet .seg label{padding:0 10px;font-size:14px}.person{grid-template-columns:minmax(0,1fr)}.person>.tagp{padding-top:0;flex-direction:row;justify-content:space-between;width:100%}.two{grid-template-columns:minmax(0,1fr)}.choice label{font-size:16px;min-height:58px}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}}
 .status{text-align:center;font-weight:600;min-height:1.5em}
 .status.err{color:#a1123f}
 
@@ -201,33 +225,46 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     <p class="intro">On aurait bien besoin que chacun réponde à ce bref questionnaire pour nous aider à organiser cette journée&nbsp;!</p>
     <form id="form" novalidate>
       <div id="fields">
-        <fieldset id="f-come"><legend>Pensez-vous pouvoir venir&nbsp;?</legend>
-          <div class="opts">
-            <label><input type="radio" name="intention" value="Présent"> <span id="lbl-yes">Je serai là</span></label>
-            <label><input type="radio" name="intention" value="Absent"> <span id="lbl-no">Je ne pourrai pas venir</span></label>
+        <div class="step-f">
+          <h3><i>1</i>Votre réponse</h3>
+          <fieldset class="q" id="f-come"><legend>Pensez-vous pouvoir venir&nbsp;?</legend>
+            <div class="choice">
+              <label><input type="radio" name="intention" value="Présent"><span id="lbl-yes">Je serai là</span></label>
+              <label><input type="radio" name="intention" value="Absent"><span id="lbl-no">Je ne pourrai pas venir</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" id="f-party"><legend>Vous serez&nbsp;?</legend>
+            <div class="seg">
+              <label><input type="radio" name="partySize" value="1">Seul(e)</label>
+              <label><input type="radio" name="partySize" value="2">En couple</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="step-f" id="s-who" hidden>
+          <h3><i>2</i><span id="who-title">Qui vient&nbsp;?</span></h3>
+          <div class="who" id="adults"></div>
+          <fieldset class="present-only" id="f-kids">
+            <div class="kids-q"><legend class="lbl">Des enfants vous accompagnent&nbsp;?</legend>
+              <div class="seg">
+                <label><input type="radio" name="hasKids" value="non">Non</label>
+                <label><input type="radio" name="hasKids" value="oui">Oui</label>
+              </div>
+            </div>
+            <div id="kids-box" hidden>
+              <div class="who" id="kids" style="margin-top:8px"></div>
+              <button type="button" class="add" id="add-kid">+ Ajouter un autre enfant</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="step-f" id="s-more" hidden>
+          <h3><i>3</i>Derniers détails</h3>
+          <div class="two">
+            <label class="inp">Adresse postale <small>Pour vous envoyer le faire-part</small><textarea name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea></label>
+            <label class="inp present-only">Une chanson pour la soirée <small>Celle qui vous fera danser</small><textarea name="music" rows="3" maxlength="200"></textarea></label>
           </div>
-        </fieldset>
-        <fieldset id="f-party"><legend>Vous serez&nbsp;?</legend>
-          <div class="opts">
-            <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
-            <label><input type="radio" name="partySize" value="2"> En couple</label>
-          </div>
-        </fieldset>
-        <div class="people full" id="adults"></div>
-        <fieldset class="full present-only" id="f-kids"><legend>Des enfants vous accompagnent&nbsp;?</legend>
-          <div class="opts">
-            <label><input type="radio" name="hasKids" value="non"> Non</label>
-            <label><input type="radio" name="hasKids" value="oui"> Oui</label>
-          </div>
-          <div id="kids-box" hidden>
-            <div class="people" id="kids" style="margin-top:14px"></div>
-            <button type="button" class="add" id="add-kid">+ Ajouter un enfant</button>
-          </div>
-        </fieldset>
-        <label class="field"><span>Adresse postale <span style="font-weight:400">(pour le faire-part)</span></span><textarea name="address" autocomplete="street-address" rows="3" maxlength="300"></textarea></label>
-        <label class="field present-only">La musique que vous voulez entendre<textarea name="music" rows="3" maxlength="200"></textarea></label>
-        <label class="field full"><span>Une question, un petit mot&nbsp;? <span style="font-weight:400">(facultatif)</span></span><textarea name="question" rows="3" maxlength="1000"></textarea></label>
-        <button type="submit" id="send" class="full">Envoyer ma réponse</button>
+          <label class="inp">Une question, un petit mot&nbsp;? <small>Facultatif</small><textarea name="question" rows="3" maxlength="1000"></textarea></label>
+          <button type="submit" id="send">Envoyer ma réponse <span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <p class="status" id="status" role="status"></p>
     </form>
@@ -306,38 +343,45 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
 
   const person = (id, title, removable) => {
     const el = document.createElement("div");
-    el.className = "person"; el.dataset.id = id;
-    el.innerHTML = `<h3><span>${title}</span>${removable ? '<button type="button" class="rm">Retirer</button>' : ""}</h3>
-      <div class="names">
-        <label class="field">Prénom<input name="${id}_first" maxlength="60" autocomplete="off"></label>
-        <label class="field">Nom<input name="${id}_last" maxlength="60" autocomplete="off"></label>
-      </div>
-      <fieldset class="present-only"><legend>Régime alimentaire</legend>
-        <div class="opts">
-          <label><input type="radio" name="${id}_diet" value="Aucun"> Aucun</label>
-          <label><input type="radio" name="${id}_diet" value="Végétarien"> Végétarien</label>
-          <label><input type="radio" name="${id}_diet" value="Allergie"> Allergie</label>
+    el.className = "person reveal"; el.dataset.id = id;
+    el.innerHTML = `<div class="tagp"><span>${title}</span>${removable ? '<button type="button" class="rm">Retirer</button>' : ""}</div>
+      <div class="body">
+        <div class="names ph">
+          <label class="inp">Prénom<input name="${id}_first" maxlength="60" autocomplete="off"></label>
+          <label class="inp">Nom<input name="${id}_last" maxlength="60" autocomplete="off"></label>
         </div>
-        <label class="field" data-allergy hidden style="margin-top:10px">Précisez l’allergie<input name="${id}_allergy" maxlength="200"></label>
-      </fieldset>`;
+        <fieldset class="present-only diet"><legend class="lbl" style="float:left;margin-right:4px">Régime&nbsp;:</legend>
+          <div class="seg">
+            <label><input type="radio" name="${id}_diet" value="Aucun" checked>Aucun</label>
+            <label><input type="radio" name="${id}_diet" value="Végétarien">Végétarien</label>
+            <label><input type="radio" name="${id}_diet" value="Allergie">Allergie</label>
+          </div>
+        </fieldset>
+        <label class="inp" data-allergy hidden>Précisez l’allergie<input name="${id}_allergy" maxlength="200" placeholder="Ex. : arachides, gluten…"></label>
+      </div>`;
     return el;
   };
   adults.append(person("p1", "Vous", false));
+  adults.firstElementChild.classList.remove("reveal");
 
-  const renumberKids = () => [...kids.children].forEach((k, i) => k.querySelector("h3 span").textContent = "Enfant " + (i + 1));
+  const renumberKids = () => [...kids.children].forEach((k, i) => k.querySelector(".tagp span").textContent = "Enfant " + (i + 1));
   const newKid = () => { kids.append(person("k" + (++kidSeq), "", kids.children.length > 0)); renumberKids(); refresh(); };
   addKid.addEventListener("click", () => { newKid(); kids.lastElementChild.querySelector("input").focus(); });
   kids.addEventListener("click", e => { const b = e.target.closest(".rm"); if (b) { b.closest(".person").remove(); renumberKids(); refresh(); } });
 
   const refresh = () => {
     const couple = form.partySize.value === "2", absent = form.intention.value === "Absent";
+    const ready = !!form.partySize.value && !!form.intention.value;
+    const sw = document.getElementById("s-who"), sm = document.getElementById("s-more");
+    if (ready && sw.hidden) { sw.hidden = sm.hidden = false; sw.classList.add("reveal"); sm.classList.add("reveal"); }
     const p2 = adults.querySelector('[data-id="p2"]');
-    if (couple && !p2) adults.append(person("p2", "Votre conjoint(e)", false));
+    if (couple && !p2) adults.append(person("p2", "", false));
     if (!couple && p2) p2.remove();
-    adults.querySelector('[data-id="p1"] h3 span').textContent = couple ? "Personne 1" : "Vous";
-    if (couple) adults.querySelector('[data-id="p2"] h3 span').textContent = "Personne 2";
+    adults.querySelector('[data-id="p1"] .tagp span').textContent = couple ? "Personne 1" : "Vous";
+    if (couple) adults.querySelector('[data-id="p2"] .tagp span').textContent = "Personne 2";
     document.getElementById("lbl-yes").textContent = couple ? "Nous serons là" : "Je serai là";
     document.getElementById("lbl-no").textContent = couple ? "Nous ne pourrons pas venir" : "Je ne pourrai pas venir";
+    document.getElementById("who-title").textContent = absent ? "Qui nous répond\u00a0?" : "Qui vient\u00a0?";
     document.querySelectorAll(".present-only").forEach(el => el.hidden = absent);
     const withKids = form.hasKids.value === "oui";
     kidsBox.hidden = !withKids;
@@ -345,7 +389,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     addKid.hidden = kids.children.length >= MAX_KIDS;
     form.querySelectorAll(".person").forEach(pp => {
       const id = pp.dataset.id, d = form.querySelector(`input[name="${id}_diet"]:checked`);
-      pp.querySelector("[data-allergy]").hidden = !d || d.value !== "Allergie";
+      pp.querySelector("[data-allergy]").hidden = absent || !d || d.value !== "Allergie";
     });
   };
   form.addEventListener("change", e => { e.target.closest(".bad")?.classList.remove("bad"); if (!form.querySelector(".bad")) status.textContent = ""; refresh(); });
@@ -366,7 +410,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     if (!form.intention.value) bad.push(document.getElementById("f-come"));
     if (!form.partySize.value) bad.push(document.getElementById("f-party"));
     if (present && !form.hasKids.value) bad.push(document.getElementById("f-kids"));
-    [...ids, ...kidIds].forEach(id => ["first", "last"].forEach(k => { if (!val(id + "_" + k)) bad.push(form.querySelector(`[name="${id}_${k}"]`).closest(".field")); }));
+    [...ids, ...kidIds].forEach(id => ["first", "last"].forEach(k => { if (!val(id + "_" + k)) bad.push(form.querySelector(`[name="${id}_${k}"]`).closest(".inp")); }));
     if (bad.length) {
       bad.forEach(x => x.classList.add("bad"));
       status.className = "status err";
