@@ -127,6 +127,10 @@ legend{padding:0}
 .bad input:not([type=radio]),.bad textarea{border-color:#a1123f;box-shadow:0 0 0 3px #a1123f22}
 fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 #send{width:100%;min-height:56px;margin-top:8px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:800 17px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+#thanks{text-align:center;padding:4px 0 12px;outline:none}
+#anim{width:170px;height:170px;margin:0 auto}
+#thanks .t1{margin-top:4px;font-weight:900;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1;letter-spacing:-.06em;text-transform:uppercase}
+#thanks-msg{margin-top:10px;font-size:17px}
 #send:hover{background:#d9e35a}
 #send:disabled{cursor:wait;opacity:.7}
 .reveal{animation:rise .35s ease both}
@@ -264,6 +268,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
         </div>
       </div>
       <p class="status" id="status" role="status"></p>
+      <div id="thanks" hidden tabindex="-1">
+        <div id="anim" aria-hidden="true"></div>
+        <p class="t1">Merci&nbsp;!</p>
+        <p id="thanks-msg"></p>
+      </div>
     </form>
   </div>
 </section>
@@ -406,6 +415,17 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   const diet = id => { const d = form.querySelector(`input[name="${id}_diet"]:checked`)?.value || "Aucun";
     return d === "Allergie" ? "Allergie : " + (val(id + "_allergy") || "à préciser") : d; };
 
+  const loadScript = src => new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.append(sc); });
+  const playThanks = async kind => {
+    try {
+      if (!window.lottie) await loadScript("js/lottie_light.min.js");
+      if (!window.MERCI_ANIM) await loadScript("js/merci-anim.js");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const anim = lottie.loadAnimation({container: document.getElementById("anim"), renderer: "svg", loop: false, autoplay: !still, animationData: MERCI_ANIM[kind]});
+      if (still) anim.addEventListener("DOMLoaded", () => anim.goToAndStop(anim.totalFrames - 1, true));
+    } catch { document.getElementById("anim").remove(); }
+  };
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
@@ -436,8 +456,14 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     try {
       await fetch(ENDPOINT, {method: "POST", mode: "no-cors", body});
       document.getElementById("fields").hidden = true;
-      status.textContent = present ? "Merci ! On a hâte de faire la fête avec vous." : "Merci d’avoir répondu, vous allez nous manquer.";
-      status.scrollIntoView({block: "center"});
+      status.textContent = "";
+      const th = document.getElementById("thanks");
+      document.getElementById("thanks-msg").textContent = present
+        ? "On a hâte de faire la fête avec vous !"
+        : "Merci d’avoir répondu, vous allez nous manquer.";
+      th.hidden = false; th.classList.add("reveal");
+      th.scrollIntoView({block: "center", behavior: "smooth"}); th.focus({preventScroll: true});
+      playThanks(present ? "yes" : "no");
     } catch {
       btn.disabled = false; btn.textContent = "Réessayer";
       status.className = "status err";
