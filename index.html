@@ -370,7 +370,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     const a = form.answer.value, couple = a.startsWith("2"), absent = a.endsWith("no");
     const ready = !!a;
     const sw = document.getElementById("s-who"), sm = document.getElementById("s-more");
-    if (ready && sw.hidden) { sw.hidden = sm.hidden = false; sw.classList.add("reveal"); sm.classList.add("reveal"); }
+    if (ready && sw.hidden) { sw.hidden = false; sw.classList.add("reveal"); }
     const p2 = adults.querySelector('[data-id="p2"]');
     if (couple && !p2) adults.append(person("p2", "", false));
     if (!couple && p2) p2.remove();
@@ -384,6 +384,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     kidsBox.hidden = !withKids;
     if (withKids && !kids.children.length) newKid();
     addKid.hidden = kids.children.length >= MAX_KIDS;
+    revealMore();
     form.querySelectorAll(".person").forEach(pp => {
       const id = pp.dataset.id, d = form.querySelector(`input[name="${id}_diet"]:checked`);
       pp.querySelector("[data-allergy]").hidden = absent || !d || d.value !== "Allergie";
@@ -391,7 +392,13 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   };
   form.addEventListener("change", e => { e.target.closest(".bad")?.classList.remove("bad"); if (!form.querySelector(".bad")) status.textContent = ""; refresh(); });
   const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
-  form.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") grow(e.target); });
+  const revealMore = () => {
+    const sm = document.getElementById("s-more");
+    if (!sm.hidden || document.getElementById("s-who").hidden) return;
+    const names = [...form.querySelectorAll('.person input[name$="_first"], .person input[name$="_last"]')].filter(i => !i.closest("[hidden]"));
+    if (names.length && names.every(i => i.value.trim())) { sm.hidden = false; sm.classList.add("reveal"); }
+  };
+  form.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") grow(e.target); else revealMore(); });
   form.addEventListener("input", e => e.target.closest(".bad")?.classList.remove("bad"));
   refresh();
 
