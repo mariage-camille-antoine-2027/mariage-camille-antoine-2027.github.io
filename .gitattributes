@@ -1,0 +1,3 @@
+# Site statique (GitHub Pages) : images stockées directement, sans Git LFS
+*.jpg !filter !diff !merge binary
+*.png !filter !diff !merge binary

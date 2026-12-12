@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Camille et Antoine//Save the date//FR
+BEGIN:VEVENT
+UID:camille-antoine-20270911-loctudy
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Mariage de Camille & Antoine
+LOCATION:Église\, Loctudy\, France
+DESCRIPTION:Réservez la date\, l’invitation officielle suivra.
+ Horaire à venir.
+END:VEVENT
+END:VCALENDAR

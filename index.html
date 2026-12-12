@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camille & Antoine — 11 septembre 2027</title>
+<meta name="description" content="Réservez la date, l’invitation officielle suivra. Rendez-vous à Loctudy le 11 septembre 2027.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=EB+Garamond&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#521032;--paper:#fff8e6;--moss:#333a19;--cream:#fff6ce;--lime:#e3ed72;--pink:#ffd4fc;--pink2:#ffd6fe;--blush:#e6e7cc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,p,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid #8a2458;outline-offset:3px}
+.wrap{max-width:1130px;margin:0 auto}
+.kick{font-size:14px;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
+.big{font-weight:900;font-size:clamp(2.5rem,7vw,89.6px);line-height:.9;letter-spacing:-.065em;text-transform:uppercase;margin-top:12px}
+.tag{display:inline-block;background:var(--pink);color:var(--wine);border-radius:999px;font-weight:900;line-height:1;letter-spacing:-.09em;transform:rotate(-6deg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--moss);font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer}
+.pill:hover{background:#f4f8ab}
+
+/* header */
+header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(20px,4vw,40px)}
+header a.logo{display:flex;align-items:center;min-height:44px}
+header nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,36px)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}
+header nav a:hover{text-decoration:underline}
+
+/* hero */
+#date{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px)}
+#date .wrap{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(48px,6vw,64px);align-items:center;padding:0 clamp(8px,3vw,32px)}
+#date .kick{color:var(--lime);letter-spacing:.24em;margin-bottom:24px}
+h1{font-weight:800;font-size:clamp(2.6rem,8vw,96px);line-height:.83;letter-spacing:-.01em;text-transform:uppercase}
+h1 span{display:flex;align-items:flex-start;margin-top:8px}
+h1 i,.amp{font-family:Georgia,serif;font-weight:400;font-size:.65em;color:var(--lime);margin-right:4px}
+.when{font-family:Georgia,serif;font-size:clamp(1.8rem,3vw,38.4px);line-height:1;margin-top:32px}
+.where{margin-top:12px;font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.lead{margin-top:20px}
+.cal{position:relative;margin-top:24px;width:fit-content}
+.cal summary{list-style:none}.cal summary::-webkit-details-marker{display:none}
+.menu{margin-top:8px;display:grid;background:var(--paper);border-radius:24px;padding:4px;font-size:14px;color:var(--wine);box-shadow:0 10px 24px #0003;position:absolute;left:0;right:0;z-index:2}
+.menu a,.menu button{display:grid;place-items:center;min-height:44px;border-radius:999px;text-decoration:none;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.menu a:hover,.menu button:hover{background:var(--blush)}
+.menu small{display:block;text-align:center;padding:4px 10px 8px;color:#521032aa;font-size:13px}
+.portrait{position:relative;width:92%;max-width:432px;margin:0 auto;padding-bottom:40px}
+.portrait>div{background:var(--paper);border-radius:2.5rem;padding:10%}
+.portrait img{aspect-ratio:.9;width:100%;height:auto;object-fit:cover}
+.portrait .tag{position:absolute;right:-4%;bottom:8px;padding:8px 20px;font-size:clamp(2.7rem,6.6vw,89.6px)}
+
+/* lieux */
+.sec{padding:clamp(64px,8vw,88px) clamp(28px,5vw,48px);color:var(--moss)}
+.sec .big{color:var(--wine)}
+.sec .intro{margin-top:20px;max-width:36rem}
+#venir{max-width:none;padding-inline:0}
+#venir>.head{max-width:1130px;margin:0 auto;padding:0 clamp(28px,5vw,48px)}
+.track{display:flex;gap:clamp(16px,2.5vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding:0 max(clamp(28px,5vw,48px),calc((100vw - 1130px)/2 + 48px)) 12px;scroll-padding-inline:max(clamp(28px,5vw,48px),calc((100vw - 1130px)/2 + 48px));scrollbar-width:thin;scrollbar-color:var(--wine) transparent}
+.step{flex:0 0 min(80vw,440px);scroll-snap-align:start;margin:0}
+.step img{width:100%;height:auto;aspect-ratio:1.74;object-fit:cover;border-radius:4px;background:var(--blush)}
+.step .cap{display:flex;align-items:flex-start;gap:14px;margin-top:-22px;position:relative}
+.step .tag{flex:none;padding:4px 16px;font-size:clamp(2rem,4vw,48px);margin-left:-6px}
+.step .txt{padding-top:30px;font-size:14px;line-height:1.35}
+.step b{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+.arrows{display:flex;gap:10px;justify-content:flex-end;max-width:1130px;margin:20px auto 0;padding:0 clamp(28px,5vw,48px)}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:600 20px Inter,sans-serif;cursor:pointer}
+.arrows button:hover{background:var(--pink)}
+.arrows button:disabled{opacity:.3;cursor:default;background:transparent}
+
+/* rsvp */
+#reponse{background:var(--pink);padding:clamp(64px,8vw,80px) clamp(28px,5vw,48px)}
+#reponse .wrap{max-width:1034px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,64px);align-items:start}
+#reponse .big{font-size:clamp(2.5rem,6vw,5rem);max-width:9ch}
+#reponse .intro{margin-top:20px;max-width:32rem}
+form{background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(20px,3vw,28px);display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend,.field{font-weight:600;}
+legend{margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #333a198c;cursor:pointer}
+.opts label:has(:checked){background:var(--moss);color:var(--cream)}
+.opts input{accent-color:var(--lime)}
+.field{display:grid;gap:4px}
+.field input,.field textarea{min-height:48px;width:100%;border-radius:16px;border:1px solid #333a198c;background:var(--paper);padding:0 16px;font:400 16px Inter,sans-serif;color:var(--wine)}
+.field textarea{padding:12px 16px;min-height:72px;resize:vertical}
+form button{min-height:48px;border-radius:999px;border:0;background:var(--lime);color:var(--wine);font:700 16px Inter,sans-serif;cursor:pointer}
+form button:hover{background:#d9e35a}
+.status{text-align:center;font-weight:600;min-height:1.5em}
+.status.err{color:#a1123f}
+
+/* histoire */
+#histoire{background:var(--moss);color:var(--paper);padding:clamp(64px,9vw,96px) clamp(28px,5vw,48px)}
+.polas{position:relative;aspect-ratio:1.12;width:100%;max-width:790px;margin:0 auto}
+.pola{position:absolute;aspect-ratio:.66;width:44%;border-radius:3%;background:#f4f4ef;box-shadow:0 20px 25px -5px #0006;overflow:hidden}
+.pola img{position:absolute;left:6%;right:6%;top:7%;bottom:15%;width:88%;height:78%;object-fit:cover}
+.pola:nth-child(1){left:12%;top:4%;transform:rotate(-4deg)}
+.pola:nth-child(2){right:8%;top:22%;transform:rotate(15deg)}
+.deco{position:absolute;height:auto}
+.story{max-width:820px;margin:0 auto}
+.story .kick{margin-top:32px}
+.story .big{text-align:center;color:var(--pink2);font-size:clamp(2.4rem,7vw,89.6px)}
+.story .txt{margin-top:32px;display:grid;gap:28px;font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.3rem,3vw,32px);line-height:1.2}
+.story .pill{display:flex;width:fit-content;margin:40px auto 0;min-height:44px;color:var(--wine)}
+
+/* faq */
+.faq{display:grid;gap:16px;max-width:640px;margin-top:32px}
+.faq details{background:var(--lime);border-radius:8px;border:1px solid transparent}
+.faq details[open]{background:var(--pink2);border-color:var(--wine)}
+.faq summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.faq p{padding:0 16px 16px;line-height:1.4;color:var(--wine)}
+
+footer{padding:48px clamp(28px,5vw,48px)}
+footer .wrap{max-width:1034px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+footer h2{font-weight:900;font-size:clamp(30px,4vw,36px);text-transform:uppercase;letter-spacing:-.025em}
+footer h2 i{font-family:Georgia,serif;font-weight:400;color:#505226}
+footer p{margin-top:12px}
+footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
+
+@media (max-width:767px){
+  #date .wrap,#reponse .wrap{grid-template-columns:minmax(0,1fr)}
+  #date .wrap>div:first-child{text-align:center}
+  h1 span{justify-content:center}
+  .cal{margin-inline:auto}
+  .menu{position:static}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#date" aria-label="Camille et Antoine, accueil"><img src="img/logo.svg" width="56" height="32" alt=""></a>
+    <nav aria-label="Navigation principale">
+      <a href="#date">Accueil</a><a href="#venir">Le programme</a><a href="#reponse">RSVP</a><a href="#reponse">Pré-confirmation</a>
+    </nav>
+  </div>
+</header>
+
+<section id="date">
+  <div class="wrap">
+    <div>
+      <p class="kick">Save the date</p>
+      <h1>Antoine <span><i>&amp;</i> Camille</span></h1>
+      <p class="when">Mariage en Bretagne</p>
+      <p class="where">Loctudy · Bretagne</p>
+      <p class="lead">Réservez la date, l’invitation officielle suivra.</p>
+      <details class="cal">
+        <summary class="pill"><img src="img/cal.svg" width="19" height="19" alt="">Ajouter à mon agenda <span aria-hidden="true">⌄</span></summary>
+        <div class="menu">
+          <a id="gcal" href="#">Google Agenda</a>
+          <a href="mariage-camille-antoine.ics" download>Télécharger le fichier .ics</a>
+        </div>
+      </details>
+    </div>
+    <figure class="portrait">
+      <div><img src="img/hero.jpg" width="700" height="780" alt="Camille et Antoine au soleil"></div>
+      <figcaption class="tag" aria-hidden="true">11.09.27</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="venir" class="sec" aria-labelledby="prog-t">
+  <div class="head">
+    <p class="kick">01 / Le programme</p>
+    <h2 class="big" id="prog-t">RDV à Loctudy</h2>
+    <p class="intro">On se retrouve au Pays bigouden.</p>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Les étapes de la journée, faites défiler">
+    <figure class="step"><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy et sa chapelle" width="1100" height="651"><figcaption class="cap"><span class="tag">16h</span><span class="txt"><b>Église Saint-Tudy • Loctudy</b>Pour une célébration religieuse</span></figcaption></figure>
+    <figure class="step"><img src="img/kerenez.jpg" alt="Le jardin et la serre du Domaine de Kerenez face à la mer" width="1100" height="631" loading="lazy"><figcaption class="cap"><span class="tag">17h30</span><span class="txt"><b>Domaine de Kerenez • Front de mer</b>Cocktail au domaine, les pieds dans l’eau</span></figcaption></figure>
+    <figure class="step"><img src="img/diner.jpg" alt="Les bananiers du jardin et la salle de réception vitrée" width="1100" height="732" loading="lazy"><figcaption class="cap"><span class="tag">20h</span><span class="txt"><b>Domaine de Kerenez • Salle de réception</b>Dîner placé et soirée</span></figcaption></figure>
+  </div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Étape précédente">←</button><button type="button" id="next" aria-label="Étape suivante">→</button></div>
+</section>
+
+<section id="reponse">
+  <div class="wrap">
+    <div>
+      <p class="kick">02 / Répondez s’il vous plaît</p>
+      <h2 class="big">Vous serez de la partie ?</h2>
+      <p class="intro">On aurait bien besoin que chacun réponde à ce bref questionnaire pour nous aider à organiser cette journée !</p>
+    </div>
+    <form id="form" novalidate>
+      <div id="fields" style="display:grid;gap:16px">
+        <fieldset><legend>Vous êtes ?</legend>
+          <div class="opts">
+            <label><input type="radio" name="partySize" value="1"> Seul(e)</label>
+            <label><input type="radio" name="partySize" value="2"> Un couple</label>
+          </div>
+        </fieldset>
+        <label class="field">Nom, prénom<input id="guest" name="guest" autocomplete="name" maxlength="100"></label>
+        <label class="field">Adresse postale<textarea name="address" autocomplete="street-address" rows="2" maxlength="300"></textarea></label>
+        <fieldset><legend>Pensez-vous pouvoir venir ?</legend>
+          <div class="opts">
+            <label><input type="radio" name="intention" value="Présent"> Présent</label>
+            <label><input type="radio" name="intention" value="Impossible"> Impossible</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Régime alimentaire particulier ?</legend>
+          <div class="opts">
+            <label><input type="radio" name="diet" value="Non"> Non</label>
+            <label><input type="radio" name="diet" value="Végétarien"> Végétarien</label>
+            <label><input type="radio" name="diet" value="Allergie"> Allergie</label>
+          </div>
+          <label class="field" id="allergy-f" hidden style="margin-top:10px">Précisez l’allergie<input name="allergy" maxlength="200"></label>
+        </fieldset>
+        <label class="field">La musique que vous voulez entendre<input name="music" maxlength="200"></label>
+        <button type="submit">Soumettre</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="histoire">
+  <div class="polas">
+    <figure class="pola"><img src="img/souvenir1.jpg" alt="Un souvenir de Camille et Antoine" loading="lazy"></figure>
+    <figure class="pola"><img src="img/souvenir2.jpg" alt="Un souvenir de Camille et Antoine" loading="lazy"></figure>
+    <img class="deco" src="img/deco1.svg" alt="" style="right:2%;top:47%;max-width:10%" width="73" height="105">
+    <img class="deco" src="img/coeur.svg" alt="" style="left:59%;top:3%;max-width:9%" width="60" height="61">
+    <img class="deco" src="img/deco2.svg" alt="" style="left:3%;bottom:9%;max-width:11%" width="72" height="88">
+  </div>
+  <div class="story">
+    <p class="kick">03 / Notre histoire</p>
+    <h2 class="big">Une vraie Love Story</h2>
+    <div class="txt">
+      <p>On s’est rencontrés pour le travail. La Ruche à vélos a pris vie, puis notre amour aussi : on a ri, on s’est compris, et on est tombés amoureux. Et puis nous avons finalement construit une vie ensemble.</p>
+      <p>Des premières randonnées à l’achat de notre appartement, nous nous connaissons maintenant mieux que personne, et c’est pour ça qu’on se choisit.</p>
+      <p>On a hâte de célébrer avec tout notre entourage cette nouvelle aventure du mariage qui nous attend !</p>
+    </div>
+    <a class="pill" href="#reponse">Vous serez présent ?</a>
+  </div>
+</section>
+
+<section id="faq" class="sec wrap">
+  <p class="kick">04 / Le coin pratique</p>
+  <h2 class="big">FAQ</h2>
+  <p class="intro">Toutes les infos pratiques.</p>
+  <div class="faq">
+    <details><summary>Est-ce possible de dormir en tente ?</summary><p>Des hébergements sont disponibles à Loctudy, l’Île-Tudy et Pont-l’Abbé. Les informations définitives suivront avec le faire-part.</p></details>
+    <details><summary>Y a-t-il un parking sur le lieu ?</summary><p>Les indications précises de stationnement et d’accès seront communiquées avec l’invitation officielle.</p></details>
+    <details><summary>Y a-t-il un code vestimentaire ?</summary><p>Le dress code sera précisé plus tard, avec le faire-part.</p></details>
+    <details open><summary>Peut-on venir avec nos enfants ?</summary><p>Bien sûr, vos enfants sont les bienvenus ! Mais aucun service de garde ne sera prévu, à vous de choisir si vous souhaitez profiter de cette journée en famille ou vous offrir une parenthèse en amoureux !</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Camille <i>&amp;</i> Antoine</h2>
+      <p>Une question ? Répondez au message par lequel nous vous avons envoyé ce lien.</p>
+    </div>
+    <p class="d">11.09.2027 · LOCTUDY</p>
+  </div>
+</footer>
+
+<script>
+{
+  const q = new URLSearchParams({action:"TEMPLATE",text:"Mariage de Camille & Antoine",dates:"20270911/20270912",
+    location:"Église, Loctudy, France",details:"Réservez la date, l’invitation officielle suivra. Horaire à venir."});
+  const g = document.getElementById("gcal");
+  g.href = "https://calendar.google.com/calendar/render?" + q; g.target = "_blank"; g.rel = "noopener";
+
+  const track = document.getElementById("track"), prev = document.getElementById("prev"), next = document.getElementById("next");
+  const steps = [...track.children];
+  const cur = () => { const x = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingInlineStart || 0);
+    let best = 0, d = 1e9; steps.forEach((el, i) => { const v = Math.abs(el.getBoundingClientRect().left - x); if (v < d) { d = v; best = i; } }); return best; };
+  const go = i => steps[Math.max(0, Math.min(steps.length - 1, i))].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"});
+  const upd = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+  prev.addEventListener("click", () => go(cur() - 1));
+  next.addEventListener("click", () => go(cur() + 1));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); } });
+  track.addEventListener("scroll", upd, {passive: true});
+  const tro = new ResizeObserver(upd); tro.observe(track);
+
+  // ——— À configurer : URL de l’application Web Google Apps Script ———
+  const ENDPOINT = "";
+
+  const form = document.getElementById("form"), status = document.getElementById("status");
+  const allergyF = document.getElementById("allergy-f");
+  form.addEventListener("change", () => { allergyF.hidden = form.diet.value !== "Allergie"; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const guest = form.guest.value.trim(), size = form.partySize.value, intent = form.intention.value;
+    if (!size || guest.length < 2 || !intent) {
+      status.className = "status err";
+      status.textContent = "Vérifiez votre nom et vos choix.";
+      return;
+    }
+    if (!ENDPOINT) {
+      status.className = "status err";
+      status.textContent = "Le formulaire n’est pas encore ouvert. Revenez bientôt !";
+      return;
+    }
+    const btn = form.querySelector("[type=submit]");
+    btn.disabled = true; btn.textContent = "Envoi…";
+    status.className = "status"; status.textContent = "";
+    const body = new URLSearchParams(new FormData(form));
+    try {
+      await fetch(ENDPOINT, {method: "POST", mode: "no-cors", body});
+      document.getElementById("fields").hidden = true;
+      status.textContent = intent === "Présent" ? "Merci ! On a hâte de faire la fête avec vous." : "Merci d’avoir répondu, vous allez nous manquer.";
+    } catch {
+      btn.disabled = false; btn.textContent = "Réessayer";
+      status.className = "status err";
+      status.textContent = "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.";
+    }
+  });
+}
+</script>
+</body>
+</html>
