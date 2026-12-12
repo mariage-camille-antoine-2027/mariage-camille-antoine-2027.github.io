@@ -302,10 +302,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
   <h2 class="big">FAQ</h2>
   <p class="intro">Toutes les infos pratiques.</p>
   <div class="faq">
-    <details><summary>Est-ce possible de dormir en tente ?</summary><p>Des hébergements sont disponibles à Loctudy, l’Île-Tudy et Pont-l’Abbé. Les informations définitives suivront avec le faire-part.</p></details>
-    <details><summary>Y a-t-il un parking sur le lieu ?</summary><p>Les indications précises de stationnement et d’accès seront communiquées avec l’invitation officielle.</p></details>
-    <details><summary>Y a-t-il un code vestimentaire ?</summary><p>Le dress code sera précisé plus tard, avec le faire-part.</p></details>
-    <details open><summary>Peut-on venir avec nos enfants ?</summary><p>Bien sûr, vos enfants sont les bienvenus ! Mais aucun service de garde ne sera prévu, à vous de choisir si vous souhaitez profiter de cette journée en famille ou vous offrir une parenthèse en amoureux !</p></details>
+    <details name="faq"><summary>Est-ce possible de dormir en tente ?</summary><p>Des hébergements sont disponibles à Loctudy, l’Île-Tudy et Pont-l’Abbé. Les informations définitives suivront avec le faire-part.</p></details>
+    <details name="faq"><summary>Y a-t-il un parking sur le lieu ?</summary><p>Les indications précises de stationnement et d’accès seront communiquées avec l’invitation officielle.</p></details>
+    <details name="faq"><summary>Y a-t-il un code vestimentaire ?</summary><p>Le dress code sera précisé plus tard, avec le faire-part.</p></details>
+    <details name="faq" open><summary>Peut-on venir avec nos enfants ?</summary><p>Bien sûr, vos enfants sont les bienvenus ! Mais aucun service de garde ne sera prévu, à vous de choisir si vous souhaitez profiter de cette journée en famille ou vous offrir une parenthèse en amoureux !</p></details>
   </div>
 </section>
 
@@ -468,6 +468,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.1em}
     }
   });
 }
+  // FAQ : une seule question ouverte à la fois (secours si l'attribut name n'est pas géré)
+  const faqs = document.querySelectorAll('.faq details');
+  faqs.forEach(d => d.addEventListener("toggle", () => { if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
 </script>
 </body>
 </html>
