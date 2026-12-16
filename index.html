@@ -486,6 +486,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     ids.forEach(id => { body.set(id + "_first", val(id + "_first")); body.set(id + "_last", val(id + "_last")); if (present) body.set(id + "_diet", diet(id)); });
     body.set("kids", kidIds.map(id => val(id + "_first") + " " + val(id + "_last") + " (" + diet(id) + ")").join(" ; "));
     body.set("kidCount", String(kidIds.length));
+    kidIds.forEach((id, i) => { const n = "kid" + (i + 1); body.set(n + "_first", val(id + "_first")); body.set(n + "_last", val(id + "_last")); body.set(n + "_diet", diet(id)); });
 
     const btn = document.getElementById("send");
     btn.disabled = true; btn.textContent = "Envoi…";
