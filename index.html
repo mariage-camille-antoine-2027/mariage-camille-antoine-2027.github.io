@@ -81,15 +81,12 @@ h1 i{color:var(--pink)}
 .sec .intro{margin-top:20px;max-width:36rem}
 #venir{max-width:none;padding-inline:0}
 #venir>.head{max-width:1130px;margin:0 auto;padding:0 clamp(28px,5vw,48px)}
-/* programme : frise chronologique (3 colonnes sur ordinateur, verticale sur mobile) */
+/* programme : 3 étapes (3 colonnes sur ordinateur, empilées sur mobile) */
 .tl{list-style:none;margin:40px auto 0;padding:0;max-width:1130px;padding-inline:clamp(28px,5vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);position:relative}
-.tl::before{content:"";position:absolute;top:13px;left:clamp(28px,5vw,48px);right:clamp(28px,5vw,48px);border-top:2px dashed #52103240}
 .tl li{position:relative;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .tl li:nth-child(2){transition-delay:.15s}.tl li:nth-child(3){transition-delay:.3s}
 .tl.in li{opacity:1;transform:none}
-.tl .at{height:28px;display:flex;align-items:center}
-.tl .at::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 5px var(--paper),0 0 0 6px #52103240}
-.tl .ph{position:relative;margin-top:44px}
+.tl .ph{position:relative;margin-top:30px}
 .tl .img{border-radius:16px;overflow:hidden;background:var(--blush);box-shadow:0 18px 40px -22px rgba(82,16,50,.45)}
 .tl img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tl li:hover img{transform:scale(1.04)}
@@ -97,10 +94,7 @@ h1 i{color:var(--pink)}
 .tl h3{margin:20px 0 0;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--wine)}
 .tl p{margin:6px 0 0;font-size:16px;line-height:1.5}
 @media (max-width:760px){
-  .tl{grid-template-columns:minmax(0,1fr);gap:40px;padding-left:calc(clamp(28px,5vw,48px) + 30px)}
-  .tl::before{top:56px;bottom:80px;left:calc(clamp(28px,5vw,48px) + 6px);right:auto;border-top:0;border-left:2px dashed #52103240}
-  .tl .at{height:0}
-  .tl .at::before{position:absolute;left:-30px;top:42px}
+  .tl{grid-template-columns:minmax(0,1fr);gap:40px}
   .tl .ph{margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){.tl li{opacity:1;transform:none;transition:none}.tl img{transition:none}}
@@ -266,9 +260,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="intro">On se retrouve au Pays bigouden.</p>
   </div>
   <ol class="tl" id="tl">
-    <li><div class="at"></div><div class="ph"><span class="tag">16h</span><div class="img"><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy et sa chapelle" width="1100" height="651" loading="lazy"></div></div><h3>Église Saint-Tudy • Loctudy</h3><p>Pour une célébration religieuse</p></li>
-    <li><div class="at"></div><div class="ph"><span class="tag">17h30</span><div class="img"><img src="img/kerenez.jpg" alt="Le jardin et la serre du Domaine de Kerenez face à la mer" width="1100" height="631" loading="lazy"></div></div><h3>Domaine de Kerenez • Front de mer</h3><p>Cocktail au domaine, les pieds dans l’eau</p></li>
-    <li><div class="at"></div><div class="ph"><span class="tag">20h</span><div class="img"><img src="img/diner.jpg" alt="Les bananiers du jardin et la salle de réception vitrée" width="1100" height="732" loading="lazy"></div></div><h3>Domaine de Kerenez • Le clos de l’orangerie</h3><p>Dîner placé et soirée</p></li>
+    <li><div class="ph"><span class="tag">16h</span><div class="img"><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy et sa chapelle" width="1100" height="651" loading="lazy"></div></div><h3>Église Saint-Tudy • Loctudy</h3><p>Pour une célébration religieuse</p></li>
+    <li><div class="ph"><span class="tag">17h30</span><div class="img"><img src="img/kerenez.jpg" alt="Le jardin et la serre du Domaine de Kerenez face à la mer" width="1100" height="631" loading="lazy"></div></div><h3>Domaine de Kerenez • Front de mer</h3><p>Cocktail au domaine, les pieds dans l’eau</p></li>
+    <li><div class="ph"><span class="tag">20h</span><div class="img"><img src="img/diner.jpg" alt="Les bananiers du jardin et la salle de réception vitrée" width="1100" height="732" loading="lazy"></div></div><h3>Domaine de Kerenez • Le clos de l’orangerie</h3><p>Dîner placé et soirée</p></li>
   </ol>
 </section>
 
@@ -370,7 +364,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const g = document.getElementById("gcal");
   g.href = "https://calendar.google.com/calendar/render?" + q; g.target = "_blank"; g.rel = "noopener";
 
-  // Programme : les étapes apparaissent l’une après l’autre quand la frise arrive à l’écran
+  // Programme : les étapes apparaissent l’une après l’autre quand le programme arrive à l’écran
   const tl = document.getElementById("tl");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { tl.classList.add("in"); io.disconnect(); } }, {threshold: .2});
