@@ -63,7 +63,9 @@ h1 i{color:var(--pink)}
 .where{margin-top:12px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .lead{margin-top:20px}
 .cal{position:relative;margin-top:24px;width:fit-content}
-.cal summary{list-style:none}.cal summary::-webkit-details-marker{display:none}
+.cal summary{list-style:none}
+.cal .chev{flex:none;display:block;width:18px;height:18px;transition:transform .25s}
+.cal[open] .chev{transform:rotate(180deg)}.cal summary::-webkit-details-marker{display:none}
 .menu{margin-top:8px;display:grid;background:var(--paper);border-radius:24px;padding:4px;font-size:14px;color:var(--wine);box-shadow:0 10px 24px #0003;position:absolute;left:0;right:0;z-index:2}
 .menu a,.menu button{display:grid;place-items:center;min-height:44px;border-radius:999px;text-decoration:none;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
 .menu a:hover,.menu button:hover{background:var(--blush)}
@@ -243,7 +245,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       <p class="where">Loctudy · Bretagne</p>
       <p class="lead">Réservez la date, l’invitation officielle suivra.</p>
       <details class="cal">
-        <summary class="pill"><img src="img/cal.svg" width="19" height="19" alt="">Ajouter à mon agenda <span aria-hidden="true">⌄</span></summary>
+        <summary class="pill"><img src="img/cal.svg" width="19" height="19" alt="">Ajouter à mon agenda <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="menu">
           <a id="gcal" href="#">Google Agenda</a>
           <a href="mariage-camille-antoine.ics" download>Télécharger le fichier .ics</a>
