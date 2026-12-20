@@ -136,8 +136,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       <fieldset class="opt"><legend>Vous êtes</legend><div class="seg" id="pers"></div></fieldset>
     </form>
     <div class="go">
-      <a class="pill ghost" id="go-wishlist" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.5 1.1 4.3 2.4h2.4C14 6.1 15.5 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Notre sélection Airbnb</a>
-      <a class="pill" id="go-airbnb" target="_blank" rel="noopener">Airbnb autour du domaine</a>
+      <a class="pill" id="go-wishlist" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.5 1.1 4.3 2.4h2.4C14 6.1 15.5 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Notre sélection Airbnb</a>
+      <a class="pill ghost" id="go-airbnb" target="_blank" rel="noopener">Tout Airbnb autour du domaine</a>
       <a class="pill ghost" id="go-booking" target="_blank" rel="noopener">Hôtels sur Booking</a>
     </div>
   </div>
@@ -156,6 +156,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <div class="empty" id="empty" hidden>
       <h3 id="empty-t">La sélection arrive bientôt</h3>
       <p id="empty-p">On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà les logements autour du domaine sur les dates du mariage.</p>
+      <a class="pill" id="empty-go" target="_blank" rel="noopener" hidden>Voir notre sélection</a>
     </div>
     <p class="tip">Un conseil&nbsp;: septembre reste une belle saison en Bretagne, pensez à réserver tôt&nbsp;! Et pour les campeurs, la tente est la bienvenue au domaine.</p>
   </div>
@@ -173,7 +174,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 <script>
   // ——— À configurer ———
   // Lien de partage de votre liste de favoris Airbnb (Favoris → la liste → Partager → Copier le lien). Laisser vide pour masquer le bouton.
-  const WISHLIST = "";
+  const WISHLIST = "https://www.airbnb.fr/wishlists/invite/81fb5347-705d-463c-b535-1debb5300f91?s=67&unique_share_id=b99f4752-4913-4388-806a-1c2f5329d445";
   // Ville utilisée pour la recherche Booking
   const VILLE = "Loctudy, France";
   // Zone de la carte Airbnb autour du domaine de Kerenez (reprise de votre recherche Airbnb)
@@ -269,6 +270,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       `https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${state.arr}&checkout=${state.dep}&group_adults=${state.pers}&no_rooms=1`;
     const w = document.getElementById("go-wishlist");
     if (WISHLIST) { w.hidden = false; w.href = WISHLIST; }
+    if (WISHLIST && !n) {
+      document.getElementById("empty-t").textContent = "Notre sélection est sur Airbnb";
+      document.getElementById("empty-p").textContent = "Nos coups de cœur autour du domaine sont rassemblés dans une liste Airbnb. Ouvrez-la, indiquez vos dates et réservez directement auprès des hôtes.";
+      const e = document.getElementById("empty-go"); e.hidden = false; e.href = WISHLIST;
+    }
   }
   render();
 
