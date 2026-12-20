@@ -8,6 +8,14 @@ Version statique du site (GitHub Pages), indépendante du projet Figma Make de l
 
 Le formulaire envoie les réponses vers un Google Sheet via Google Apps Script :
 renseigner l'URL de l'application Web dans `ENDPOINT`, en bas de `index.html`.
+Le code du script est dans `apps-script/Code.gs` (à coller dans Extensions > Apps Script du Sheet,
+puis Déployer > Gérer les déploiements > Nouvelle version, pour garder la même URL). Il :
+- met à jour la ligne existante quand un invité modifie sa réponse (le site envoie un identifiant `rsvpId`) ;
+- signale dans la colonne « Doublon ? » la même personne présente dans deux réponses, ou des noms proches à vérifier ;
+- remplit la colonne « A répondu ? » de l'onglet « Invités » (une personne par ligne : Prénom, Nom), pour savoir qui relancer.
+
+Le site garde la réponse dans le navigateur de l'invité : s'il revient, il voit qu'il a déjà répondu
+et peut modifier sa réponse ou répondre pour une autre personne.
 
 La page `photos.html` propose de partager les photos après le mariage :
 renseigner les liens dans `PHOTOS`, en bas de `photos.html` : `upload` (dépôt des invités,

@@ -159,6 +159,14 @@ fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 #anim{width:200px;height:184px;margin:0 auto}
 #thanks .t1{margin-top:4px;font-weight:900;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1;letter-spacing:-.06em;text-transform:uppercase}
 #thanks-msg{margin-top:10px;font-size:16px}
+#already{text-align:center;padding:4px 0 8px;outline:none}
+#already .t1{font-weight:900;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1;letter-spacing:-.05em;text-transform:uppercase}
+#already-date{margin-top:8px;font-size:14px;color:var(--moss)}
+#already-sum{margin:18px auto 0;max-width:30rem;padding:16px 20px;border-radius:18px;background:#5210320d;list-style:none;display:grid;gap:6px;font-size:16px;text-align:left}
+#already-sum b{font-weight:700}
+.again{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px}
+.again .add{margin:0}
+#thanks .again{margin-top:14px}
 #send:hover{background:#d9e35a}
 #send:disabled{cursor:wait;opacity:.7}
 .reveal{animation:rise .35s ease both}
@@ -315,11 +323,22 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
           <button type="submit" id="send">Envoyer ma réponse <span aria-hidden="true">→</span></button>
         </div>
       </div>
+      <div id="already" hidden tabindex="-1">
+        <p class="t1">Vous avez déjà répondu</p>
+        <p id="already-date"></p>
+        <ul id="already-sum"></ul>
+        <p style="margin-top:14px">Un changement de programme&nbsp;? Vous pouvez modifier votre réponse, on mettra notre liste à jour.</p>
+        <div class="again">
+          <button type="button" class="add" data-edit>Modifier ma réponse</button>
+          <button type="button" class="add" id="other">Répondre pour une autre personne</button>
+        </div>
+      </div>
       <p class="status" id="status" role="status"></p>
       <div id="thanks" hidden tabindex="-1">
         <div id="anim" aria-hidden="true"></div>
         <p class="t1">Merci&nbsp;!</p>
         <p id="thanks-msg">Votre réponse est bien arrivée, merci d’avoir pris le temps de nous répondre.</p>
+        <div class="again"><button type="button" class="add" data-edit>Modifier ma réponse</button></div>
       </div>
     </form>
   </div>
@@ -463,6 +482,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 
   const loadScript = src => new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.append(sc); });
   const playThanks = async () => {
+    const box = document.getElementById("anim");
+    if (!box) return;
+    box.replaceChildren();
     try {
       if (!window.lottie) await loadScript("js/lottie_light.min.js");
       if (!window.MERCI_ANIM) await loadScript("js/merci-anim.js");
@@ -471,6 +493,78 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       if (still) anim.addEventListener("DOMLoaded", () => anim.goToAndStop(anim.totalFrames - 1, true));
     } catch { document.getElementById("anim").remove(); }
   };
+
+  // ——— Mémoire de la réponse sur cet appareil ———
+  // Après l’envoi, la réponse est gardée dans le navigateur : à la visite suivante, l’invité voit
+  // qu’il a déjà répondu et peut modifier sa réponse. L’identifiant « rsvpId » permet au Google Sheet
+  // de remplacer la ligne existante au lieu d’en créer une seconde.
+  const SAVE_KEY = "rsvp-camille-antoine-2027";
+  const loadSaved = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || null; } catch { return null; } };
+  const storeSaved = d => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch {} };
+  const clearSaved = () => { try { localStorage.removeItem(SAVE_KEY); } catch {} };
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  let saved = loadSaved();
+
+  const snapshot = (a, ids, kidIds) => {
+    const pers = id => ({first: val(id + "_first"), last: val(id + "_last"),
+      diet: form.querySelector(`input[name="${id}_diet"]:checked`)?.value || "Aucun", allergy: val(id + "_allergy")});
+    return {answer: a, people: ids.map(pers), kids: kidIds.map(pers),
+      address: val("address"), music: val("music"), question: val("question")};
+  };
+  const fullName = x => (x.first + " " + x.last).trim();
+  const listFr = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " et " + xs.at(-1);
+  const showAlready = () => {
+    const d = saved.data, present = d.answer.endsWith("yes"), plural = d.people.length > 1;
+    const li = h => { const el = document.createElement("li"); el.innerHTML = h; return el; };
+    const esc = t => t.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+    const sum = document.getElementById("already-sum");
+    sum.replaceChildren(li(`<b>${esc(listFr(d.people.map(fullName)))}</b> ${present ? (plural ? "seront là" : "sera là") : (plural ? "ne pourront pas venir" : "ne pourra pas venir")}`));
+    if (present && d.kids.length) sum.append(li(`Avec ${d.kids.length > 1 ? "les enfants" : "l’enfant"} : ${esc(listFr(d.kids.map(fullName)))}`));
+    if (present && d.music) sum.append(li(`Chanson : ${esc(d.music)}`));
+    const when = new Date(saved.sentAt);
+    document.getElementById("already-date").textContent = isNaN(when) ? "" :
+      (saved.updated ? "Réponse modifiée le " : "Réponse envoyée le ") + when.toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"});
+    document.getElementById("fields").hidden = true;
+    document.getElementById("thanks").hidden = true;
+    document.getElementById("already").hidden = false;
+  };
+  // Remet la réponse enregistrée dans le formulaire, pour la modifier
+  const restore = d => {
+    form.querySelector(`input[name="answer"][value="${d.answer}"]`).checked = true;
+    form.hasKids.checked = d.answer.endsWith("yes") && d.kids.length > 0;
+    refresh();
+    while (kids.children.length < d.kids.length) newKid();
+    const fill = (id, x) => {
+      form.querySelector(`[name="${id}_first"]`).value = x.first;
+      form.querySelector(`[name="${id}_last"]`).value = x.last;
+      const r = form.querySelector(`input[name="${id}_diet"][value="${x.diet}"]`); if (r) r.checked = true;
+      form.querySelector(`[name="${id}_allergy"]`).value = x.allergy || "";
+    };
+    ["p1", "p2"].slice(0, d.people.length).forEach((id, i) => fill(id, d.people[i]));
+    [...kids.children].forEach((k, i) => fill(k.dataset.id, d.kids[i]));
+    ["address", "music", "question"].forEach(n => form.querySelector(`[name="${n}"]`).value = d[n] || "");
+    refresh();
+    document.getElementById("s-more").hidden = false;
+    form.querySelectorAll("textarea").forEach(grow);
+  };
+  const editAnswer = () => {
+    restore(saved.data);
+    document.getElementById("already").hidden = true;
+    document.getElementById("thanks").hidden = true;
+    document.getElementById("fields").hidden = false;
+    const btn = document.getElementById("send");
+    btn.disabled = false; btn.innerHTML = 'Mettre à jour ma réponse <span aria-hidden="true">→</span>';
+    form.scrollIntoView({block: "start", behavior: "smooth"});
+  };
+  form.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", editAnswer));
+  document.getElementById("other").addEventListener("click", () => {
+    if (!confirm("Répondre pour une autre personne ? La réponse déjà envoyée reste bien enregistrée chez nous, elle ne sera simplement plus affichée sur cet appareil.")) return;
+    clearSaved(); saved = null;
+    document.getElementById("already").hidden = true;
+    document.getElementById("fields").hidden = false;
+    form.querySelector('input[name="answer"]').focus();
+  });
+  if (saved?.data) { try { showAlready(); } catch { clearSaved(); saved = null; } }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -496,12 +590,20 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     body.set("kids", kidIds.map(id => val(id + "_first") + " " + val(id + "_last") + " (" + diet(id) + ")").join(" ; "));
     body.set("kidCount", String(kidIds.length));
     kidIds.forEach((id, i) => { const n = "kid" + (i + 1); body.set(n + "_first", val(id + "_first")); body.set(n + "_last", val(id + "_last")); body.set(n + "_diet", diet(id)); });
+    const updating = !!saved?.id, rsvpId = saved?.id || newId();
+    body.set("rsvpId", rsvpId);
+    body.set("update", updating ? "1" : "");
 
     const btn = document.getElementById("send");
     btn.disabled = true; btn.textContent = "Envoi…";
     status.className = "status"; status.textContent = "";
     try {
       await fetch(ENDPOINT, {method: "POST", mode: "no-cors", body});
+      saved = {id: rsvpId, sentAt: new Date().toISOString(), updated: updating, data: snapshot(a, ids, kidIds)};
+      storeSaved(saved);
+      document.getElementById("thanks-msg").textContent = updating
+        ? "Votre réponse a bien été mise à jour, merci de nous avoir prévenus."
+        : "Votre réponse est bien arrivée, merci d’avoir pris le temps de nous répondre.";
       document.getElementById("fields").hidden = true;
       status.textContent = "";
       const th = document.getElementById("thanks");
