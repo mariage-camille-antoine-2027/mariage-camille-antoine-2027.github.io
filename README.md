@@ -15,5 +15,5 @@ même lien que le QR code des tables), `guests` (album des invités), `pro` (gal
 
 La page `logements.html` présente une sélection de logements autour de Loctudy : en bas du fichier,
 renseigner `WISHLIST` (lien de partage d'une liste de favoris Airbnb) et ajouter les annonces dans
-`LOGEMENTS` (nom, lien, photo, type, lieu, distance, couchages, prix, note, `pris: true` une fois réservé).
+`LOGEMENTS` (nom, lien, photo, type, lieu, distance, couchages, prix, note).
 Les liens Airbnb, Booking et Abritel s'ouvrent directement sur les dates et le nombre de personnes choisis.

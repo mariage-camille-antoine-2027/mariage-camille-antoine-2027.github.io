@@ -107,9 +107,6 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .card .meta li{padding:4px 10px;border-radius:999px;background:#5210320d;font-size:13px;font-weight:600;color:var(--moss)}
 .card .note{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 .card .pill{margin-top:16px;align-self:flex-start;min-height:44px;font-size:15px}
-.card.full .img img,.card.full .img .ico{filter:grayscale(1);opacity:.5}
-.card.full .pill{display:none}
-.card .stamp{position:absolute;top:14px;right:10px;padding:8px 14px;font-size:16px;letter-spacing:-.02em;transform:rotate(6deg);background:var(--wine);color:var(--paper)}
 .empty{margin-top:36px;padding:clamp(28px,5vw,48px);border-radius:2rem 1rem 2rem 1rem;background:var(--pink);color:var(--wine);text-align:center}
 .empty h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
 .empty p{margin:10px auto 0;max-width:34rem}
@@ -131,7 +128,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <div class="top">
       <p class="kick">Où dormir</p>
       <h1>Logements</h1>
-      <p>Notre petite sélection autour de Loctudy. Choisissez vos dates et le nombre de personnes&nbsp;: chaque lien s’ouvre directement sur ce séjour, pour voir tout de suite ce qui est encore libre.</p>
+      <p>Notre petite sélection autour de Loctudy, à réserver directement sur chaque site. Choisissez vos dates et le nombre de personnes&nbsp;: les liens s’ouvrent directement sur ce séjour.</p>
     </div>
     <form class="opts" onsubmit="return false">
       <fieldset class="opt"><legend>Arrivée</legend><div class="seg" id="arr"></div></fieldset>
@@ -139,8 +136,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       <fieldset class="opt"><legend>Vous êtes</legend><div class="seg" id="pers"></div></fieldset>
     </form>
     <div class="go">
-      <a class="pill" id="go-wishlist" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.5 1.1 4.3 2.4h2.4C14 6.1 15.5 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Notre sélection Airbnb</a>
-      <a class="pill ghost" id="go-airbnb" target="_blank" rel="noopener">Tout Airbnb à ces dates</a>
+      <a class="pill ghost" id="go-wishlist" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.5 1.1 4.3 2.4h2.4C14 6.1 15.5 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Notre sélection Airbnb</a>
+      <a class="pill" id="go-airbnb" target="_blank" rel="noopener">Airbnb autour du domaine</a>
       <a class="pill ghost" id="go-booking" target="_blank" rel="noopener">Hôtels sur Booking</a>
     </div>
   </div>
@@ -158,9 +155,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <ul class="cards" id="cards"></ul>
     <div class="empty" id="empty" hidden>
       <h3 id="empty-t">La sélection arrive bientôt</h3>
-      <p id="empty-p">On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà une recherche à Loctudy sur les dates du mariage.</p>
+      <p id="empty-p">On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà les logements autour du domaine sur les dates du mariage.</p>
     </div>
-    <p class="tip">Un conseil&nbsp;: septembre reste une belle saison en Bretagne, réservez tôt&nbsp;! Si vous réservez l’un de ces logements, dites-le-nous dans le <a href="index.html#reponse">formulaire de réponse</a>, on le marquera comme pris pour les autres invités. Et pour les campeurs, la tente est la bienvenue au domaine.</p>
+    <p class="tip">Un conseil&nbsp;: septembre reste une belle saison en Bretagne, pensez à réserver tôt&nbsp;! Et pour les campeurs, la tente est la bienvenue au domaine.</p>
   </div>
 </section>
 </main>
@@ -177,8 +174,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   // ——— À configurer ———
   // Lien de partage de votre liste de favoris Airbnb (Favoris → la liste → Partager → Copier le lien). Laisser vide pour masquer le bouton.
   const WISHLIST = "";
-  // Ville utilisée pour les recherches générales Airbnb / Booking
+  // Ville utilisée pour la recherche Booking
   const VILLE = "Loctudy, France";
+  // Zone de la carte Airbnb autour du domaine de Kerenez (reprise de votre recherche Airbnb)
+  const ZONE_AIRBNB = { lieu: "Le-Domaine-de-Kerenez--Kerenez--Loctudy", place_id: "ChIJtw2WfQAzF0gRRlF3Zx3c5ps",
+    ne_lat: 47.846757703582604, ne_lng: -4.163885679358401, sw_lat: 47.82803611369884, sw_lng: -4.1964154673143526, zoom_level: 14.76 };
   // Logements proposés : copiez l'adresse de la page d'annonce (Airbnb, Booking, Abritel, site d'un hôtel…).
   // Les liens Airbnb et Booking sont automatiquement réglés sur les dates et le nombre de personnes choisis.
   //   nom       : titre affiché
@@ -190,11 +190,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   //   couchages : nombre de personnes
   //   prix      : prix indicatif par nuit en euros (facultatif)
   //   note      : un petit mot (facultatif)
-  //   pris      : true quand un invité l'a réservé
   const LOGEMENTS = [
     // { nom: "Maison de pêcheur face au port", lien: "https://www.airbnb.fr/rooms/12345678", photo: "",
     //   type: "Maison", lieu: "Loctudy", distance: "5 min à pied", couchages: 6, prix: 180,
-    //   note: "Idéale pour une bande d'amis.", pris: false },
+    //   note: "Idéale pour une bande d'amis." },
   ];
 
   // ——— Dates du séjour ———
@@ -237,19 +236,15 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   } catch { return ""; } };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
-  const nuits = () => Math.round((new Date(state.dep) - new Date(state.arr)) / 864e5);
 
   function render() {
-    const fits = LOGEMENTS.filter(l => !l.couchages || l.couchages >= state.pers);
-    // les logements libres d'abord, puis ceux déjà pris
-    const list = [...fits.filter(l => !l.pris), ...fits.filter(l => l.pris)];
+    const list = LOGEMENTS;
     document.getElementById("cards").innerHTML = list.map(l => `
-      <li class="card${l.pris ? " full" : ""}">
+      <li class="card">
         <div class="ph">
           <div class="img">${l.photo ? `<img src="${esc(l.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ico',innerHTML:HOUSE}))">` : `<span class="ico">${HOUSE}</span>`}</div>
           ${l.lien ? `<span class="src">${esc(host(l.lien))}</span>` : ""}
           ${l.prix ? `<span class="tag prix">${esc(l.prix)}&nbsp;€<small>&nbsp;/nuit</small></span>` : ""}
-          ${l.pris ? `<span class="tag stamp">Déjà réservé</span>` : ""}
         </div>
         <h3>${esc(l.nom)}</h3>
         <ul class="meta">
@@ -259,19 +254,17 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
         ${l.lien ? `<a class="pill" href="${esc(dated(l.lien))}" target="_blank" rel="noopener">Voir les dispos</a>` : ""}
       </li>`).join("");
 
-    const libres = list.filter(l => !l.pris).length, n = nuits();
-    const empty = document.getElementById("empty");
-    empty.hidden = list.length > 0;
-    if (LOGEMENTS.length && !list.length) {
-      document.getElementById("empty-t").textContent = "Rien d’assez grand ici";
-      document.getElementById("empty-p").textContent = `Aucun logement de notre sélection n’accueille ${state.pers} personnes. Essayez la recherche Airbnb ou Booking ci-dessus, ou réservez à plusieurs logements voisins.`;
-    }
-    document.getElementById("compte").textContent = LOGEMENTS.length
-      ? `${libres} logement${libres > 1 ? "s" : ""} pour ${state.pers} pers. · ${n} nuit${n > 1 ? "s" : ""}` : "";
+    const n = list.length;
+    document.getElementById("empty").hidden = n > 0;
+    document.getElementById("compte").textContent = n ? `${n} logement${n > 1 ? "s" : ""} dans notre sélection` : "";
 
     const q = encodeURIComponent(VILLE);
-    document.getElementById("go-airbnb").href =
-      `https://www.airbnb.fr/s/${encodeURIComponent(VILLE.replace(/, /g, "--").replace(/ /g, "-"))}/homes?checkin=${state.arr}&checkout=${state.dep}&adults=${state.pers}`;
+    const { lieu, ...zone } = ZONE_AIRBNB;
+    const a = new URL(`https://www.airbnb.fr/s/${lieu}/homes`);
+    Object.entries({ checkin: state.arr, checkout: state.dep, adults: state.pers, ...zone, search_by_map: true, search_type: "user_map_move" })
+      .forEach(([k, v]) => a.searchParams.set(k, v));
+    a.searchParams.append("refinement_paths[]", "/homes");
+    document.getElementById("go-airbnb").href = a.href;
     document.getElementById("go-booking").href =
       `https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${state.arr}&checkout=${state.dep}&group_adults=${state.pers}&no_rooms=1`;
     const w = document.getElementById("go-wishlist");
