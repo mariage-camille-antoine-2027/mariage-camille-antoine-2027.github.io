@@ -306,10 +306,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   ];
 
   // ——— Dates du séjour ———
-  const ARRIVEES = [["2027-09-10", "Ven. 10"], ["2027-09-11", "Sam. 11"]];
+  const ARRIVEES = [["2027-09-09", "Jeu. 9"], ["2027-09-10", "Ven. 10"], ["2027-09-11", "Sam. 11"]];
   const DEPARTS  = [["2027-09-12", "Dim. 12"], ["2027-09-13", "Lun. 13"]];
   const PERSONNES = [1, 2, 3, 4, 5, 6, 8];
-  const state = { arr: ARRIVEES[0][0], dep: DEPARTS[0][0], pers: 2 };
+  const state = { arr: ARRIVEES[1][0], dep: DEPARTS[0][0], pers: 2 };
 
   const seg = (id, name, items, cur) => {
     const box = document.getElementById(id);
