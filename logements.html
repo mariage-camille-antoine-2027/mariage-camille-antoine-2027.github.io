@@ -352,9 +352,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   // Carte : le domaine et les logements de la sélection
   const map = L.map("carte", { scrollWheelZoom: false, zoomControl: false }).setView([DOMAINE.lat, DOMAINE.lng], 13);
   L.control.zoom({ position: "topright" }).addTo(map);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   const pin = (html, cls) => L.divIcon({ className: "", html: `<span class="pin ${cls}">${html}</span>`, iconSize: null });
   L.marker([DOMAINE.lat, DOMAINE.lng], { icon: pin("♥ Le domaine", "home"), zIndexOffset: 1000 })
