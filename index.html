@@ -108,8 +108,8 @@ h1 i{color:var(--pink)}
 form{margin-top:32px;background:var(--paper);border-radius:2rem 1rem 2rem 1rem;padding:clamp(22px,5vw,56px)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0}
-.step-f{padding:28px 0;border-top:1px solid #5210321f;display:grid;gap:22px}
-.step-f:first-child{padding-top:0;border-top:0}
+.step-f{padding-top:28px;margin-top:28px;border-top:1px solid #5210321f;display:grid;gap:22px}
+.step-f:first-child{padding-top:0;margin-top:0;border-top:0}
 .step-f>h3{margin:0;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .step-f>h3 i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pink);font-style:normal;font-size:15px;font-weight:900}
 .q{display:grid;gap:10px}
@@ -164,7 +164,7 @@ fieldset.bad .choice label,fieldset.bad .seg{box-shadow:0 0 0 2px #a1123f66}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:640px){.choice{grid-template-columns:minmax(0,1fr)}.diet .seg{display:grid;grid-template-columns:repeat(3,auto);border-radius:22px}.diet .seg label{padding:0 10px;font-size:14px}.person{grid-template-columns:minmax(0,1fr)}.person>.tagp{padding-top:0;flex-direction:row;justify-content:space-between;width:100%}.two{grid-template-columns:minmax(0,1fr)}.choice label{font-size:16px;min-height:58px}}
 @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
-.status{text-align:center;font-weight:600;min-height:1.5em}
+.status{text-align:center;font-weight:600;margin-top:16px}.status:empty{display:none}
 .status.err{color:#a1123f}
 
 /* histoire */
