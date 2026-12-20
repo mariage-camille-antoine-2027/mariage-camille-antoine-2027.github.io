@@ -86,7 +86,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .pill svg{width:18px;height:18px;flex:none}
 
 /* liste */
-#liste{padding:clamp(56px,7vw,80px) clamp(20px,4vw,40px);color:var(--moss)}
+#liste{padding:clamp(56px,7vw,80px) clamp(20px,4vw,40px);color:var(--wine);background:var(--pink)}
 #liste .wrap{max-width:1130px}
 #liste .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 #liste .big{color:var(--wine)}
@@ -107,7 +107,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .card .meta li{padding:4px 10px;border-radius:999px;background:#5210320d;font-size:13px;font-weight:600;color:var(--moss)}
 .card .note{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 .card .pill{margin-top:16px;align-self:flex-start;min-height:44px;font-size:15px}
-.empty{margin-top:36px;padding:clamp(28px,5vw,48px);border-radius:2rem 1rem 2rem 1rem;background:var(--pink);color:var(--wine);text-align:center}
+.empty{margin-top:36px;padding:clamp(28px,5vw,48px);border-radius:2rem 1rem 2rem 1rem;background:var(--paper);color:var(--wine);text-align:center}
 .empty h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
 .empty p{margin:10px auto 0;max-width:34rem}
 .empty .pill{margin-top:20px}
@@ -125,12 +125,26 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .zones h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--wine)}
 .zones .km{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--lime);font-size:13px;font-weight:700;color:var(--moss)}
 .zones p{margin-top:10px;font-size:15px;line-height:1.5}
+.zones .km.alt{background:#5210320f;color:var(--wine)}
 .zones li.star{background:var(--moss);color:var(--cream)}
 .zones li.star h3{color:var(--pink2)}
-#coins{background:var(--pink);color:var(--wine)}
+#coins{background:var(--moss);color:var(--cream)}
+#coins .kick{color:var(--lime)}
+#coins .big{color:var(--pink2)}
+#coins .spots .n{background:var(--lime);color:var(--moss)}
+#coins .spots p{color:#fff6cecc}
+.coins-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.coins-grid .spots{margin:0;grid-template-columns:minmax(0,1fr)}
+.map{position:sticky;top:80px;display:grid;gap:16px}
+.map iframe{display:block;width:100%;aspect-ratio:1;border:0;border-radius:24px;background:#ffffff14}
+.map figure{position:relative;border-radius:24px;overflow:hidden}
+.map figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.map figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,250,238,.88);color:var(--wine);font-size:12px;font-weight:700}
+.map .open{font-size:13px;color:var(--lime)}
+@media (max-width:860px){.coins-grid{grid-template-columns:minmax(0,1fr)}.map{position:static}}
 .spots{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px 36px}
 .spots li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
-.spots .n{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);font-weight:900;font-size:16px;transform:rotate(-6deg)}
+.spots .n{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:900;font-size:16px;transform:rotate(-6deg)}
 .spots h3{margin:8px 0 0;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .spots p{margin:0;font-size:15px;line-height:1.5;color:#521032d9}
 .acces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:32px}
@@ -174,7 +188,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="intro">Le domaine de Kerenez est à Loctudy, au bord de l’estuaire de la rivière de Pont-l’Abbé, face au phare des Perdrix. Tout le pays bigouden est à moins d’une demi-heure&nbsp;: voici les secteurs où chercher, du plus proche au plus éloigné.</p>
     <ul class="zones">
       <li class="star"><h3>Loctudy</h3><span class="km">Sur place</span><p>Le plus pratique pour rentrer en quelques minutes après la soirée. Un port de pêche vivant, connu pour ses langoustines, et une dizaine de kilomètres de côte entre plages de sable fin et pointes rocheuses.</p></li>
-      <li><h3>Île-Tudy</h3><span class="km">5 min en bac piéton</span><p>Le petit village de pêcheurs juste en face, avec ses plages familiales. Le «&nbsp;P’tit Bac&nbsp;» relie les deux rives en 5&nbsp;minutes jusqu’à fin septembre, mais en journée seulement&nbsp;: en voiture, il faut faire le tour par Pont-l’Abbé.</p></li>
+      <li><h3>Île-Tudy</h3><span class="km">≈ 20 min en voiture</span> <span class="km alt">5 min en bac piéton</span><p>Le petit village de pêcheurs juste en face, très joli et plein de locations. Attention, il paraît tout proche sur la carte mais il faut faire le tour de l’estuaire par Pont-l’Abbé, soit une quinzaine de kilomètres. Le «&nbsp;P’tit Bac&nbsp;» piéton traverse en 5&nbsp;minutes, mais en journée seulement&nbsp;: pas de bac pour rentrer après la soirée.</p></li>
       <li><h3>Pont-l’Abbé</h3><span class="km">≈ 10 min en voiture</span><p>La capitale du pays bigouden, à 6&nbsp;km&nbsp;: commerces, restaurants, hôtels et chambres d’hôtes. Une bonne option si vous ne trouvez pas à Loctudy.</p></li>
       <li><h3>Lesconil · Plobannalec</h3><span class="km">≈ 10 min en voiture</span><p>Un autre port de pêche plein de charme, avec ses rochers de granit et ses grandes plages vers l’ouest.</p></li>
       <li><h3>Bénodet · Sainte-Marine</h3><span class="km">≈ 25 min en voiture</span><p>Station balnéaire de l’autre côté de l’estuaire de l’Odet, avec beaucoup d’hôtels et de locations. Sainte-Marine, côté Combrit, est un petit port adorable.</p></li>
@@ -206,6 +220,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="kick">Pour prolonger le week-end</p>
     <h2 class="big">Les jolis coins</h2>
     <p class="intro">Si vous arrivez la veille ou restez le dimanche, quelques idées autour du domaine.</p>
+    <div class="coins-grid">
     <ul class="spots">
       <li><span class="n">1</span><h3>Le port de Loctudy</h3><p>Le retour des bateaux de pêche, les quais et les «&nbsp;demoiselles&nbsp;» (les langoustines locales) dans les restaurants du port.</p></li>
       <li><span class="n">2</span><h3>Le sentier côtier (GR34)</h3><p>Le sentier des douaniers longe toute la côte, entre dunes et plages&nbsp;: parfait pour une balade le dimanche matin.</p></li>
@@ -214,16 +229,22 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       <li><span class="n">5</span><h3>L’église Saint-Tudy</h3><p>Là où nous nous marierons&nbsp;: une église romane parmi les mieux conservées de Bretagne.</p></li>
       <li><span class="n">6</span><h3>L’archipel des Glénan</h3><p>Sable blanc et eau turquoise à une heure de bateau. En septembre, les départs se font plutôt depuis Bénodet&nbsp;: renseignez-vous auprès des compagnies.</p></li>
     </ul>
+    <div class="map">
+      <iframe title="Carte de Loctudy et du domaine de Kerenez" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2400%2C47.8050%2C-4.1300%2C47.8700&amp;layer=mapnik&amp;marker=47.8374%2C-4.1802"></iframe>
+      <a class="open" href="https://www.openstreetmap.org/?mlat=47.8374&amp;mlon=-4.1802#map=13/47.8374/-4.1802" target="_blank" rel="noopener">Ouvrir la carte en grand</a>
+      <figure><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy" loading="lazy"><figcaption>L’église Saint-Tudy</figcaption></figure>
+    </div>
+    </div>
   </div>
 </section>
 <section id="acces" class="blk">
   <div class="wrap">
-    <p class="kick">Venir jusqu’ici</p>
-    <h2 class="big">En route</h2>
+    <p class="kick">En route</p>
+    <h2 class="big">Venir jusqu’ici</h2>
     <div class="acces">
       <div><h3>En train</h3><p>Paris-Montparnasse → Quimper en 4&nbsp;h environ (TGV ou Ouigo), puis 30&nbsp;min de voiture jusqu’à Loctudy. Pensez à louer une voiture ou à vous organiser en covoiturage.</p></div>
       <div><h3>En voiture</h3><p>Quimper est la grande ville la plus proche&nbsp;; de là, suivez Pont-l’Abbé puis Loctudy. Le domaine a un grand parking.</p></div>
-      <div><h3>En avion</h3><p>L’aéroport de Brest est le plus pratique, à un peu plus d’une heure de route. Celui de Quimper n’a plus beaucoup de vols réguliers&nbsp;: vérifiez avant de réserver.</p></div>
+      <div><h3>En avion</h3><p>L’aéroport de Brest est le plus pratique, à un peu plus d’une heure de route de Loctudy. Prévoyez une voiture de location sur place.</p></div>
     </div>
   </div>
 </section>
@@ -348,7 +369,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const hdr = document.querySelector("header");
   const links = [...hdr.querySelectorAll("nav a")];
   const secs = [...document.querySelectorAll("main section, body > section")];
-  const DARK = ["nuits"];  // sections à fond sombre
+  const DARK = ["nuits", "coins"];  // sections à fond sombre
   const at = y => secs.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
   let tick = false;
   const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => {
