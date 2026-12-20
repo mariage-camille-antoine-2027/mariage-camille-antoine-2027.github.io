@@ -135,7 +135,15 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .coins-grid .spots{margin:0;grid-template-columns:minmax(0,1fr)}
 .map{position:sticky;top:80px;display:grid;gap:16px}
 @media (min-width:700px){.zones{grid-auto-rows:1fr}}
-.map iframe{display:block;width:100%;aspect-ratio:1;border:0;border-radius:24px;background:#ffffff14}
+#coins-carte{width:100%;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#ffffff14;font:14px/1.4 Inter,system-ui,sans-serif;isolation:isolate}
+.map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.map .reset{padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--lime);text-decoration:underline;cursor:pointer}
+#coins .spots li[data-i]{cursor:pointer;margin:-8px;padding:8px;border-radius:18px;transition:background .2s}
+#coins .spots li[data-i]:hover,#coins .spots li[data-i]:focus-visible{background:#fff6ce14;outline:none}
+#coins .spots li.on{background:#fff6ce1f}
+#coins .spots li.on .n{background:var(--pink2);color:var(--wine)}
+.pin.num{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;background:var(--lime);color:var(--moss);border:2px solid #fff;font-size:14px;transition:transform .2s}
+.pin.num.on{background:var(--pink2);color:var(--wine);transform:translate(-50%,-50%) scale(1.25)}
 .map figure{position:relative;border-radius:24px;overflow:hidden}
 .map figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .map figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,250,238,.88);color:var(--wine);font-size:12px;font-weight:700}
@@ -231,16 +239,18 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="intro">Si vous arrivez la veille ou restez le dimanche, quelques idées autour du domaine.</p>
     <div class="coins-grid">
     <ul class="spots">
-      <li><span class="n">1</span><h3>Le port de Loctudy</h3><p>Les quais, le retour des bateaux de pêche, et les langoustines locales (les «&nbsp;demoiselles&nbsp;») dans les restaurants du port.</p></li>
-      <li><span class="n">2</span><h3>Le sentier côtier (GR34)</h3><p>Le sentier des douaniers longe toute la côte, entre dunes et plages&nbsp;: parfait pour une balade le dimanche matin.</p></li>
-      <li><span class="n">3</span><h3>Les plages de Lodonnec et de Langoz</h3><p>Sable fin et eau claire, à deux pas du domaine.</p></li>
-      <li><span class="n">4</span><h3>Le P’tit Bac vers Île-Tudy</h3><p>Cinq minutes de traversée pour quelques euros, et un village de pêcheurs à découvrir de l’autre côté.</p></li>
-      <li><span class="n">5</span><h3>L’église Saint-Tudy</h3><p>Là où nous nous marierons&nbsp;: une église romane parmi les mieux conservées de Bretagne.</p></li>
-      <li><span class="n">6</span><h3>L’archipel des Glénan</h3><p>Sable blanc et eau turquoise à une heure de bateau. En septembre, les départs se font plutôt depuis Bénodet&nbsp;: renseignez-vous auprès des compagnies.</p></li>
+      <li data-i="0" tabindex="0" role="button" aria-controls="coins-carte"><span class="n">1</span><h3>Le port de Loctudy</h3><p>Les quais, le retour des bateaux de pêche, et les langoustines locales (les «&nbsp;demoiselles&nbsp;») dans les restaurants du port.</p></li>
+      <li data-i="1" tabindex="0" role="button" aria-controls="coins-carte"><span class="n">2</span><h3>Le sentier côtier (GR34)</h3><p>Le sentier des douaniers longe toute la côte, entre dunes et plages&nbsp;: parfait pour une balade le dimanche matin.</p></li>
+      <li data-i="2" tabindex="0" role="button" aria-controls="coins-carte"><span class="n">3</span><h3>Les plages de Lodonnec et de Langoz</h3><p>Sable fin et eau claire, à deux pas du domaine.</p></li>
+      <li data-i="3" tabindex="0" role="button" aria-controls="coins-carte"><span class="n">4</span><h3>Le P’tit Bac vers Île-Tudy</h3><p>Cinq minutes de traversée pour quelques euros, et un village de pêcheurs à découvrir de l’autre côté.</p></li>
+      <li data-i="4" tabindex="0" role="button" aria-controls="coins-carte"><span class="n">5</span><h3>L’archipel des Glénan</h3><p>Sable blanc et eau turquoise à une heure de bateau. En septembre, les départs se font plutôt depuis Bénodet&nbsp;: renseignez-vous auprès des compagnies.</p></li>
     </ul>
     <div class="map">
-      <iframe title="Carte de Loctudy et du domaine de Kerenez" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2400%2C47.8050%2C-4.1300%2C47.8700&amp;layer=mapnik&amp;marker=47.8374%2C-4.1802"></iframe>
-      <a class="open" href="https://www.openstreetmap.org/?mlat=47.8374&amp;mlon=-4.1802#map=13/47.8374/-4.1802" target="_blank" rel="noopener">Ouvrir la carte en grand</a>
+      <div id="coins-carte" role="region" aria-label="Carte des jolis coins autour du domaine de Kerenez"></div>
+      <div class="map-foot">
+        <button class="reset" type="button" id="coins-reset">Vue d’ensemble</button>
+        <a class="open" href="https://www.google.com/maps/search/?api=1&amp;query=47.8374%2C-4.1802" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+      </div>
     </div>
     </div>
   </div>
@@ -391,6 +401,56 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       `https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${state.arr}&checkout=${state.dep}&group_adults=${state.pers}&no_rooms=1`;
   }
   render();
+
+  // ——— Les jolis coins : carte miniature reliée à la liste ———
+  // Un point par élément de la liste, dans le même ordre (lat, lng : clic droit sur Google Maps → copier les coordonnées)
+  const COINS = [
+    { nom: "Le port de Loctudy",        lat: 47.8337, lng: -4.1692 },
+    { nom: "Le sentier côtier (GR34)",  lat: 47.8140, lng: -4.1760 },
+    { nom: "Plages de Lodonnec et de Langoz", lat: 47.8225, lng: -4.1670 },
+    { nom: "Le P’tit Bac vers Île-Tudy", lat: 47.8352, lng: -4.1668 },
+    { nom: "L’archipel des Glénan",     lat: 47.7225, lng: -3.9965, zoom: 12 },
+  ];
+  const cmap = L.map("coins-carte", { scrollWheelZoom: false, zoomControl: false });
+  L.control.zoom({ position: "topright" }).addTo(cmap);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(cmap);
+  L.marker([DOMAINE.lat, DOMAINE.lng], { icon: pin("♥ Le domaine", "home"), zIndexOffset: 1000 })
+    .addTo(cmap).bindPopup("<b>Domaine de Kerenez</b><br>Cocktail, dîner et soirée");
+  const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c.lat}%2C${c.lng}`;
+  const items = [...document.querySelectorAll("#coins .spots li[data-i]")];
+  const marks = COINS.map((c, i) => L.marker([c.lat, c.lng], { icon: pin(i + 1, "num"), title: c.nom, zIndexOffset: 2000 })
+    .addTo(cmap)
+    .bindPopup(`<b>${esc(c.nom)}</b><br><a class="pop-go" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller avec Google Maps</a>`, { maxWidth: 240 })
+    .on("click", () => focusCoin(i, false)));
+  const local = L.latLngBounds([[DOMAINE.lat, DOMAINE.lng], ...COINS.filter(c => !c.zoom).map(c => [c.lat, c.lng])]);
+  const overview = () => cmap.fitBounds(local.pad(.2), { maxZoom: 14 });
+  overview();
+  let cur = -1;
+  function focusCoin(i, fly = true) {
+    if (cur >= 0) { items[cur]?.classList.remove("on"); marks[cur].getElement()?.firstChild?.classList.remove("on"); }
+    cur = i;
+    items[i]?.classList.add("on");
+    marks[i].getElement()?.firstChild?.classList.add("on");
+    if (fly) {
+      const c = COINS[i];
+      cmap.flyTo([c.lat, c.lng], c.zoom || 15, { duration: .8 });
+      cmap.once("moveend", () => marks[i].openPopup());
+      // Sur mobile, la carte est sous la liste : on la fait apparaître
+      const box = document.getElementById("coins-carte").getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) document.getElementById("coins-carte").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+  items.forEach((li, i) => {
+    li.addEventListener("click", e => { if (!e.target.closest("a")) focusCoin(i); });
+    li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusCoin(i); } });
+  });
+  document.getElementById("coins-reset").addEventListener("click", () => {
+    if (cur >= 0) { items[cur].classList.remove("on"); marks[cur].getElement()?.firstChild?.classList.remove("on"); cur = -1; }
+    cmap.closePopup(); overview();
+  });
 
   // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous
   const hdr = document.querySelector("header");
