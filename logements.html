@@ -301,7 +301,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const DOMAINE_ICON = L.divIcon({ className: "", iconSize: null, popupAnchor: [0, -72], html:
     `<span class="dom"><span class="pin home">♥ Le domaine</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S2 24.2 2 14a13 13 0 0 1 26 0c0 10.2-13 24.5-13 24.5z" fill="#521032" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffd4fc"/></svg></span>` });
   L.marker([DOMAINE.lat, DOMAINE.lng], { icon: DOMAINE_ICON, zIndexOffset: 1000, title: "Domaine de Kerenez" })
-    .addTo(cmap).bindPopup(`<b>Domaine de Kerenez</b><br>102 Kerenez, 29750 Loctudy<br><span>Cocktail, dîner et soirée</span><br><a class="pop-go" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 });
+    .addTo(cmap).bindPopup(`<b>Domaine de Kerenez</b><br>102 Kerenez, 29750 Loctudy<br><span>Cocktail, dîner et soirée</span><br><a class="pop-go" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 })
+    .on("click", () => clearCoin());
   const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c.lat}%2C${c.lng}`;
   const items = [...document.querySelectorAll("#coins .spots li[data-i]")];
   const marks = COINS.map((c, i) => L.marker([c.lat, c.lng], { icon: pin(i + 1, "num"), title: c.nom, zIndexOffset: 2000 })
@@ -312,8 +313,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const overview = () => cmap.fitBounds(local.pad(.2), { maxZoom: 14 });
   overview();
   let cur = -1;
+  function clearCoin() {
+    if (cur >= 0) { items[cur]?.classList.remove("on"); marks[cur].getElement()?.firstChild?.classList.remove("on"); cur = -1; }
+  }
   function focusCoin(i, fly = true) {
-    if (cur >= 0) { items[cur]?.classList.remove("on"); marks[cur].getElement()?.firstChild?.classList.remove("on"); }
+    clearCoin();
     cur = i;
     items[i]?.classList.add("on");
     marks[i].getElement()?.firstChild?.classList.add("on");
@@ -331,8 +335,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusCoin(i); } });
   });
   document.getElementById("coins-reset").addEventListener("click", () => {
-    if (cur >= 0) { items[cur].classList.remove("on"); marks[cur].getElement()?.firstChild?.classList.remove("on"); cur = -1; }
-    cmap.closePopup(); overview();
+    clearCoin(); cmap.closePopup(); overview();
   });
 
   // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous
