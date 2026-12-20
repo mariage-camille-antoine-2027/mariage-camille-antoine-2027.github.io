@@ -301,12 +301,12 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const DOMAINE_ICON = L.divIcon({ className: "", iconSize: null, popupAnchor: [0, -72], html:
     `<span class="dom"><span class="pin home">♥ Le domaine</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S2 24.2 2 14a13 13 0 0 1 26 0c0 10.2-13 24.5-13 24.5z" fill="#521032" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffd4fc"/></svg></span>` });
   L.marker([DOMAINE.lat, DOMAINE.lng], { icon: DOMAINE_ICON, zIndexOffset: 1000, title: "Domaine de Kerenez" })
-    .addTo(cmap).bindPopup(`<b>Domaine de Kerenez</b><br>102 Kerenez, 29750 Loctudy<br><span>Cocktail, dîner et soirée</span><br><a class="pop-go" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller avec Google Maps</a>`, { maxWidth: 240 });
+    .addTo(cmap).bindPopup(`<b>Domaine de Kerenez</b><br>102 Kerenez, 29750 Loctudy<br><span>Cocktail, dîner et soirée</span><br><a class="pop-go" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 });
   const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c.lat}%2C${c.lng}`;
   const items = [...document.querySelectorAll("#coins .spots li[data-i]")];
   const marks = COINS.map((c, i) => L.marker([c.lat, c.lng], { icon: pin(i + 1, "num"), title: c.nom, zIndexOffset: 2000 })
     .addTo(cmap)
-    .bindPopup(`<b>${esc(c.nom)}</b><br><a class="pop-go" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller avec Google Maps</a>`, { maxWidth: 240 })
+    .bindPopup(`<b>${esc(c.nom)}</b><br><a class="pop-go" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 })
     .on("click", () => focusCoin(i, false)));
   const local = L.latLngBounds([[DOMAINE.lat, DOMAINE.lng], ...COINS.filter(c => !c.zoom).map(c => [c.lat, c.lng])]);
   const overview = () => cmap.fitBounds(local.pad(.2), { maxZoom: 14 });
