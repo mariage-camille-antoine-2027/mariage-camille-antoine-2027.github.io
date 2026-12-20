@@ -306,7 +306,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const marks = COINS.map((c, i) => L.marker([c.lat, c.lng], { icon: pin(i + 1, "num"), title: c.nom, zIndexOffset: 2000 })
     .addTo(cmap)
     .bindPopup(`<b>${esc(c.nom)}</b><br><a class="pop-go" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 })
-    .on("click", () => focusCoin(i, false)));
+    // Bulle ouverte = coin sélectionné ; bulle fermée = plus rien de sélectionné
+    .on("popupopen", () => { if (cur !== i) focusCoin(i, false); })
+    .on("popupclose", () => { if (cur === i) clearCoin(); }));
   const local = L.latLngBounds([[DOMAINE.lat, DOMAINE.lng], ...COINS.filter(c => !c.zoom).map(c => [c.lat, c.lng])]);
   const overview = () => cmap.fitBounds(local.pad(.2), { maxZoom: 14 });
   overview();
