@@ -7,6 +7,7 @@
 <meta name="description" content="Notre sélection de logements autour de Loctudy pour le mariage de Camille et Antoine, avec les liens réglés sur les dates du week-end.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="js/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=EB+Garamond&display=swap" rel="stylesheet">
@@ -107,10 +108,6 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .card .meta li{padding:4px 10px;border-radius:999px;background:#5210320d;font-size:13px;font-weight:600;color:var(--moss)}
 .card .note{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 .card .pill{margin-top:16px;align-self:flex-start;min-height:44px;font-size:15px}
-.empty{margin-top:36px;padding:clamp(28px,5vw,48px);border-radius:2rem 1rem 2rem 1rem;background:var(--paper);color:var(--wine);text-align:center}
-.empty h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
-.empty p{margin:10px auto 0;max-width:34rem}
-.empty .pill{margin-top:20px}
 .tip{margin-top:40px;font-size:14px;max-width:44rem}
 @media (prefers-reduced-motion:reduce){.card .img img{transition:none}}
 @media (max-width:420px){.seg label{min-width:36px;padding:0 10px}#pers{gap:2px}}
@@ -152,6 +149,24 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .acces h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
 .acces p{margin-top:8px;font-size:15px;line-height:1.5}
 .small{margin-top:28px;font-size:13px;opacity:.75}
+
+/* carte de la sélection */
+.selmap{position:relative;isolation:isolate;margin-top:36px;border-radius:2rem 1rem 2rem 1rem;overflow:hidden;background:var(--paper);box-shadow:0 24px 50px -30px rgba(82,16,50,.55)}
+#carte{height:clamp(420px,52vw,580px);background:var(--blush);font:14px/1.4 Inter,system-ui,sans-serif}
+.selcard{position:absolute;z-index:500;left:20px;top:20px;width:min(360px,calc(100% - 40px));padding:24px;border-radius:24px;background:rgba(255,250,238,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -20px rgba(82,16,50,.45);color:var(--wine)}
+.selcard h3{margin:0;font-size:22px;font-weight:900;line-height:1.05;letter-spacing:-.04em;text-transform:uppercase}
+.selcard p{margin-top:10px;font-size:15px;line-height:1.45}
+.selcard .pill{margin-top:16px}
+.pin{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;font:800 13px Inter,sans-serif;letter-spacing:-.01em;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);cursor:pointer}
+.pin.home{background:var(--wine);color:var(--paper);padding:8px 14px;font-size:14px}
+.pin.spot{background:var(--lime);color:var(--moss);border:2px solid #fff}
+.leaflet-popup-content-wrapper{border-radius:18px}
+.leaflet-popup-content{margin:14px 16px;color:var(--wine);font:14px/1.45 Inter,sans-serif}
+.leaflet-popup-content span{color:var(--moss);font-size:13px}
+.pop-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.pop-go{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--lime);color:var(--moss)!important;font-weight:700;text-decoration:none}
+#liste .cards{margin-top:40px}
+@media (max-width:640px){.selcard{position:static;width:auto;border-radius:0;background:var(--paper)}}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -187,11 +202,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <h2 class="big">Le coin</h2>
     <p class="intro">Le domaine de Kerenez est à Loctudy, au bord de l’estuaire de la rivière de Pont-l’Abbé, face au phare des Perdrix. Tout le pays bigouden est à moins d’une demi-heure&nbsp;: voici les secteurs où chercher, du plus proche au plus éloigné.</p>
     <ul class="zones">
-      <li class="star"><h3>Loctudy</h3><span class="km">Sur place</span><p>Le plus pratique pour rentrer en quelques minutes après la soirée. Un port de pêche vivant, connu pour ses langoustines, et une dizaine de kilomètres de côte entre plages de sable fin et pointes rocheuses.</p></li>
-      <li><h3>Île-Tudy</h3><span class="km">≈ 20 min en voiture</span> <span class="km alt">5 min en bac piéton</span><p>Le petit village de pêcheurs juste en face, très joli et plein de locations. Attention, il paraît tout proche sur la carte mais il faut faire le tour de l’estuaire par Pont-l’Abbé, soit une quinzaine de kilomètres. Le «&nbsp;P’tit Bac&nbsp;» piéton traverse en 5&nbsp;minutes, mais en journée seulement&nbsp;: pas de bac pour rentrer après la soirée.</p></li>
+      <li class="star"><h3>Loctudy</h3><span class="km">Sur place</span><p>Le plus pratique pour rentrer en quelques minutes après la soirée. Un port de pêche connu pour ses langoustines, et une dizaine de kilomètres de côte entre plages de sable fin et pointes rocheuses.</p></li>
+      <li><h3>Île-Tudy</h3><span class="km">≈ 20 min en voiture</span> <span class="km alt">5 min en bac piéton</span><p>Le village de pêcheurs juste en face, avec beaucoup de locations. Attention, il paraît tout proche sur la carte mais il faut faire le tour de l’estuaire par Pont-l’Abbé, soit une quinzaine de kilomètres. Le «&nbsp;P’tit Bac&nbsp;» piéton traverse en 5&nbsp;minutes, mais en journée seulement&nbsp;: pas de bac pour rentrer après la soirée.</p></li>
       <li><h3>Pont-l’Abbé</h3><span class="km">≈ 10 min en voiture</span><p>La capitale du pays bigouden, à 6&nbsp;km&nbsp;: commerces, restaurants, hôtels et chambres d’hôtes. Une bonne option si vous ne trouvez pas à Loctudy.</p></li>
-      <li><h3>Lesconil · Plobannalec</h3><span class="km">≈ 10 min en voiture</span><p>Un autre port de pêche plein de charme, avec ses rochers de granit et ses grandes plages vers l’ouest.</p></li>
-      <li><h3>Bénodet · Sainte-Marine</h3><span class="km">≈ 25 min en voiture</span><p>Station balnéaire de l’autre côté de l’estuaire de l’Odet, avec beaucoup d’hôtels et de locations. Sainte-Marine, côté Combrit, est un petit port adorable.</p></li>
+      <li><h3>Lesconil · Plobannalec</h3><span class="km">≈ 10 min en voiture</span><p>Un autre port de pêche, entre rochers de granit et plages.</p></li>
+      <li><h3>Bénodet · Sainte-Marine</h3><span class="km">≈ 25 min en voiture</span><p>Station balnéaire de l’autre côté de l’estuaire de l’Odet, avec beaucoup d’hôtels et de locations. Sainte-Marine, côté Combrit, est un petit port de plaisance.</p></li>
       <li><h3>Quimper</h3><span class="km">≈ 30 min en voiture</span><p>À environ 25&nbsp;km, avec la gare TGV. Pratique si vous venez en train et ne restez qu’une nuit, un peu loin pour le retour de soirée.</p></li>
     </ul>
     <p class="small">Temps de trajet indicatifs, depuis Loctudy.</p>
@@ -206,12 +221,15 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       </div>
       <p id="compte" aria-live="polite"></p>
     </div>
-    <ul class="cards" id="cards"></ul>
-    <div class="empty" id="empty" hidden>
-      <h3 id="empty-t">La sélection arrive bientôt</h3>
-      <p id="empty-p">On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà les logements autour du domaine sur les dates du mariage.</p>
-      <a class="pill" id="empty-go" target="_blank" rel="noopener" hidden>Voir notre sélection</a>
+        <div class="selmap">
+      <div id="carte" role="region" aria-label="Carte du domaine et des logements de notre sélection"></div>
+      <div class="selcard">
+        <h3 id="sel-t">Notre sélection est sur Airbnb</h3>
+        <p id="sel-p">Nos coups de cœur autour du domaine sont rassemblés dans une liste Airbnb. Ouvrez-la, indiquez vos dates et réservez directement auprès des hôtes.</p>
+        <a class="pill" id="sel-go" target="_blank" rel="noopener" hidden>Voir notre sélection</a>
+      </div>
     </div>
+    <ul class="cards" id="cards"></ul>
     <p class="tip">Un conseil&nbsp;: septembre reste une belle saison en Bretagne, pensez à réserver tôt&nbsp;! Et pour les campeurs, la tente est la bienvenue au domaine.</p>
   </div>
 </section>
@@ -222,9 +240,9 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="intro">Si vous arrivez la veille ou restez le dimanche, quelques idées autour du domaine.</p>
     <div class="coins-grid">
     <ul class="spots">
-      <li><span class="n">1</span><h3>Le port de Loctudy</h3><p>Le retour des bateaux de pêche, les quais et les «&nbsp;demoiselles&nbsp;» (les langoustines locales) dans les restaurants du port.</p></li>
+      <li><span class="n">1</span><h3>Le port de Loctudy</h3><p>Les quais, le retour des bateaux de pêche, et les langoustines locales (les «&nbsp;demoiselles&nbsp;») dans les restaurants du port.</p></li>
       <li><span class="n">2</span><h3>Le sentier côtier (GR34)</h3><p>Le sentier des douaniers longe toute la côte, entre dunes et plages&nbsp;: parfait pour une balade le dimanche matin.</p></li>
-      <li><span class="n">3</span><h3>Les plages de Lodonnec et de Langoz</h3><p>Sable fin et eau claire, à deux pas. En septembre, l’eau est souvent à sa plus belle température de l’année.</p></li>
+      <li><span class="n">3</span><h3>Les plages de Lodonnec et de Langoz</h3><p>Sable fin et eau claire, à deux pas du domaine.</p></li>
       <li><span class="n">4</span><h3>Le P’tit Bac vers Île-Tudy</h3><p>Cinq minutes de traversée pour quelques euros, et un village de pêcheurs à découvrir de l’autre côté.</p></li>
       <li><span class="n">5</span><h3>L’église Saint-Tudy</h3><p>Là où nous nous marierons&nbsp;: une église romane parmi les mieux conservées de Bretagne.</p></li>
       <li><span class="n">6</span><h3>L’archipel des Glénan</h3><p>Sable blanc et eau turquoise à une heure de bateau. En septembre, les départs se font plutôt depuis Bénodet&nbsp;: renseignez-vous auprès des compagnies.</p></li>
@@ -232,7 +250,6 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <div class="map">
       <iframe title="Carte de Loctudy et du domaine de Kerenez" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2400%2C47.8050%2C-4.1300%2C47.8700&amp;layer=mapnik&amp;marker=47.8374%2C-4.1802"></iframe>
       <a class="open" href="https://www.openstreetmap.org/?mlat=47.8374&amp;mlon=-4.1802#map=13/47.8374/-4.1802" target="_blank" rel="noopener">Ouvrir la carte en grand</a>
-      <figure><img src="img/eglise.jpg" alt="L’église Saint-Tudy de Loctudy" loading="lazy"><figcaption>L’église Saint-Tudy</figcaption></figure>
     </div>
     </div>
   </div>
@@ -258,10 +275,13 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     <p class="d">11.09.2027 · LOCTUDY</p>
   </div>
 </footer>
+<script src="js/leaflet/leaflet.js"></script>
 <script>
   // ——— À configurer ———
   // Lien de partage de votre liste de favoris Airbnb (Favoris → la liste → Partager → Copier le lien). Laisser vide pour masquer le bouton.
   const WISHLIST = "https://www.airbnb.fr/wishlists/invite/81fb5347-705d-463c-b535-1debb5300f91?s=67&unique_share_id=b99f4752-4913-4388-806a-1c2f5329d445";
+  // Position du domaine de Kerenez sur la carte
+  const DOMAINE = { lat: 47.8374, lng: -4.1802 };
   // Ville utilisée pour la recherche Booking
   const VILLE = "Loctudy, France";
   // Zone de la carte Airbnb autour du domaine de Kerenez (reprise de votre recherche Airbnb)
@@ -278,6 +298,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   //   couchages : nombre de personnes
   //   prix      : prix indicatif par nuit en euros (facultatif)
   //   note      : un petit mot (facultatif)
+  //   lat, lng  : position sur la carte (clic droit sur Google Maps → copier les coordonnées), facultatif
   const LOGEMENTS = [
     // { nom: "Maison de pêcheur face au port", lien: "https://www.airbnb.fr/rooms/12345678", photo: "",
     //   type: "Maison", lieu: "Loctudy", distance: "5 min à pied", couchages: 6, prix: 180,
@@ -325,6 +346,30 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
 
+  // Carte : le domaine et les logements de la sélection
+  const map = L.map("carte", { scrollWheelZoom: false, zoomControl: false }).setView([DOMAINE.lat, DOMAINE.lng], 13);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19, subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  const pin = (html, cls) => L.divIcon({ className: "", html: `<span class="pin ${cls}">${html}</span>`, iconSize: null });
+  L.marker([DOMAINE.lat, DOMAINE.lng], { icon: pin("♥ Le domaine", "home"), zIndexOffset: 1000 })
+    .addTo(map).bindPopup("<b>Domaine de Kerenez</b><br>Cocktail, dîner et soirée");
+  const pins = L.layerGroup().addTo(map);
+  function drawMap(list) {
+    pins.clearLayers();
+    const placed = list.filter(l => typeof l.lat === "number" && typeof l.lng === "number");
+    placed.forEach(l => {
+      const meta = [l.type, l.lieu, l.couchages && `${l.couchages} pers.`].filter(Boolean).map(esc).join(" · ");
+      L.marker([l.lat, l.lng], { icon: pin(l.prix ? `${esc(l.prix)}&nbsp;€` : "♥", "spot"), title: l.nom }).addTo(pins).bindPopup(`
+        ${l.photo ? `<img class="pop-img" src="${esc(l.photo)}" alt="" referrerpolicy="no-referrer">` : ""}
+        <b>${esc(l.nom)}</b>${meta ? `<br><span>${meta}</span>` : ""}${l.distance ? `<br><span>${esc(l.distance)}</span>` : ""}
+        ${l.lien ? `<br><a class="pop-go" href="${esc(dated(l.lien))}" target="_blank" rel="noopener">Voir les dispos</a>` : ""}`, { maxWidth: 240 });
+    });
+    if (placed.length) map.fitBounds(L.latLngBounds([[DOMAINE.lat, DOMAINE.lng], ...placed.map(l => [l.lat, l.lng])]).pad(.15), { maxZoom: 14 });
+  }
+
   function render() {
     const list = LOGEMENTS;
     document.getElementById("cards").innerHTML = list.map(l => `
@@ -343,8 +388,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       </li>`).join("");
 
     const n = list.length;
-    document.getElementById("empty").hidden = n > 0;
     document.getElementById("compte").textContent = n ? `${n} logement${n > 1 ? "s" : ""} dans notre sélection` : "";
+    drawMap(list);
 
     const q = encodeURIComponent(VILLE);
     const { lieu, ...zone } = ZONE_AIRBNB;
@@ -357,10 +402,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       `https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${state.arr}&checkout=${state.dep}&group_adults=${state.pers}&no_rooms=1`;
     const w = document.getElementById("go-wishlist");
     if (WISHLIST) { w.hidden = false; w.href = WISHLIST; }
-    if (WISHLIST && !n) {
-      document.getElementById("empty-t").textContent = "Notre sélection est sur Airbnb";
-      document.getElementById("empty-p").textContent = "Nos coups de cœur autour du domaine sont rassemblés dans une liste Airbnb. Ouvrez-la, indiquez vos dates et réservez directement auprès des hôtes.";
-      const e = document.getElementById("empty-go"); e.hidden = false; e.href = WISHLIST;
+    const g = document.getElementById("sel-go");
+    if (WISHLIST) { g.hidden = false; g.href = WISHLIST; }
+    else if (!n) {
+      document.getElementById("sel-t").textContent = "La sélection arrive bientôt";
+      document.getElementById("sel-p").textContent = "On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà les logements autour du domaine sur les dates du mariage.";
     }
   }
   render();
