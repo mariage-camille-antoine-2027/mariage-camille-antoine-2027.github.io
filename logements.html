@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où dormir — Camille & Antoine</title>
+<meta name="description" content="Notre sélection de logements autour de Loctudy pour le mariage de Camille et Antoine, avec les liens réglés sur les dates du week-end.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=EB+Garamond&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#521032;--paper:#fff8e6;--moss:#333a19;--cream:#fff6ce;--lime:#e3ed72;--pink:#ffd4fc;--pink2:#ffd6fe;--blush:#e6e7cc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,p,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid #8a2458;outline-offset:3px}
+.wrap{max-width:1130px;margin:0 auto}
+.kick{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.big{font-weight:900;font-size:clamp(2.5rem,7vw,84px);line-height:.9;letter-spacing:-.065em;text-transform:uppercase;margin-top:12px}
+.tag{display:inline-block;background:var(--pink);color:var(--wine);border-radius:999px;font-weight:900;line-height:1;letter-spacing:-.09em;transform:rotate(-6deg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--moss);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.pill:hover{background:#f4f8ab}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--moss);border-bottom:1px solid transparent;transition:background-color .35s,box-shadow .35s,border-color .35s}
+header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(20px,4vw,40px)}
+/* menu collé en haut, en verre dépoli dès qu'on descend (mêmes réglages que les cartes de la FAQ) */
+header.stuck{background:rgba(255,250,238,.62);border-bottom-color:rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 30px -18px rgba(82,16,50,.35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.stuck{background:rgba(255,248,230,.96)}}
+header.stuck.dark{background:rgba(40,46,18,.5);border-bottom-color:rgba(255,255,255,.14);box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+header nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;border-radius:2px;background:var(--wine)}
+header.dark nav a{color:var(--cream)}
+header.dark nav a.on::after{background:var(--lime)}
+header .logo{position:relative}
+header .logo img{transition:opacity .35s}
+header .logo .lt{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0}
+header.dark .logo .lt{opacity:1}
+header.dark .logo .dk{opacity:0}
+header nav a{position:relative;transition:color .35s}
+header nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;border-radius:2px;background:var(--wine)}
+header a.logo{display:flex;align-items:center;min-height:44px}
+header nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,36px)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:420px){header nav{gap:0 12px}header nav a{font-size:13.5px}}
+
+
+footer{padding:48px clamp(28px,5vw,48px)}
+footer .wrap{max-width:1034px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+footer h2{font-weight:900;font-size:clamp(30px,4vw,36px);text-transform:uppercase;letter-spacing:-.025em}
+footer h2 i{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+footer p{margin-top:12px}
+footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
+
+/* en-tête de page */
+#nuits{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px) clamp(56px,7vw,80px)}
+#nuits .wrap{max-width:1130px}
+#nuits .top{text-align:center;max-width:42rem;margin:0 auto}
+#nuits .kick{color:var(--lime)}
+#nuits h1{font-weight:900;font-size:clamp(2.5rem,7vw,84px);line-height:.9;letter-spacing:-.065em;margin-top:12px;color:var(--pink2);text-transform:uppercase}
+#nuits .top>p:last-child{margin-top:16px}
+
+/* réglages : dates et nombre de personnes */
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;margin:clamp(28px,4vw,40px) auto 0;padding:18px clamp(18px,3vw,28px);max-width:860px;border-radius:28px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff1f}
+.opt{display:grid;gap:8px;justify-items:center;border:0;margin:0;padding:0}
+.opt legend{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin:0 auto 8px;padding:0}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:#ffffff14;max-width:100%}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;color:var(--cream);transition:background .15s,color .15s}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label:hover{background:#ffffff1f}
+.seg label:has(:checked){background:var(--lime);color:var(--moss);font-weight:700}
+.seg label:has(:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
+
+/* raccourcis de recherche */
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.pill.ghost:hover{background:#ffffff1f}
+.pill svg{width:18px;height:18px;flex:none}
+
+/* liste */
+#liste{padding:clamp(56px,7vw,80px) clamp(20px,4vw,40px);color:var(--moss)}
+#liste .wrap{max-width:1130px}
+#liste .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+#liste .big{color:var(--wine)}
+#compte{font-size:14px;font-weight:600}
+.cards{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(24px,3vw,36px)}
+.card{position:relative;display:flex;flex-direction:column;container-type:inline-size}
+.card .ph{position:relative}
+.card .img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--blush),var(--pink));box-shadow:0 18px 40px -22px rgba(82,16,50,.45)}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.04)}
+.card .img .ico{position:absolute;inset:0;display:grid;place-items:center;color:var(--wine);opacity:.55}
+.card .img .ico svg{width:30%;height:auto}
+.card .src{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,250,238,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--wine)}
+.card .prix{position:absolute;right:10px;bottom:-14px;padding:6px 16px;font-size:clamp(20px,7cqi,26px);box-shadow:0 8px 20px -10px rgba(82,16,50,.35)}
+.card .prix small{font-size:.55em;font-weight:700;letter-spacing:0}
+.card h3{margin:22px 0 0;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--wine);text-wrap:balance}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.card .meta li{padding:4px 10px;border-radius:999px;background:#5210320d;font-size:13px;font-weight:600;color:var(--moss)}
+.card .note{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.85}
+.card .pill{margin-top:16px;align-self:flex-start;min-height:44px;font-size:15px}
+.card.full .img img,.card.full .img .ico{filter:grayscale(1);opacity:.5}
+.card.full .pill{display:none}
+.card .stamp{position:absolute;top:14px;right:10px;padding:8px 14px;font-size:16px;letter-spacing:-.02em;transform:rotate(6deg);background:var(--wine);color:var(--paper)}
+.empty{margin-top:36px;padding:clamp(28px,5vw,48px);border-radius:2rem 1rem 2rem 1rem;background:var(--pink);color:var(--wine);text-align:center}
+.empty h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+.empty p{margin:10px auto 0;max-width:34rem}
+.empty .pill{margin-top:20px}
+.tip{margin-top:40px;font-size:14px;max-width:44rem}
+@media (prefers-reduced-motion:reduce){.card .img img{transition:none}}
+@media (max-width:420px){.seg label{min-width:36px;padding:0 10px}#pers{gap:2px}}
+</style></head><body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html#date" aria-label="Camille et Antoine, accueil"><img class="dk" src="img/logo.svg" width="56" height="32" alt=""><img class="lt" src="img/logo-clair.svg" width="56" height="32" alt=""></a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#date">Accueil</a><a href="index.html#venir">Le programme</a><a href="index.html#reponse">RSVP</a><a href="logements.html" aria-current="page">Logements</a><a href="photos.html">Photos</a>
+    </nav>
+  </div>
+</header>
+<section id="nuits">
+  <div class="wrap">
+    <div class="top">
+      <p class="kick">Où dormir</p>
+      <h1>Logements</h1>
+      <p>Notre petite sélection autour de Loctudy. Choisissez vos dates et le nombre de personnes&nbsp;: chaque lien s’ouvre directement sur ce séjour, pour voir tout de suite ce qui est encore libre.</p>
+    </div>
+    <form class="opts" onsubmit="return false">
+      <fieldset class="opt"><legend>Arrivée</legend><div class="seg" id="arr"></div></fieldset>
+      <fieldset class="opt"><legend>Départ</legend><div class="seg" id="dep"></div></fieldset>
+      <fieldset class="opt"><legend>Vous êtes</legend><div class="seg" id="pers"></div></fieldset>
+    </form>
+    <div class="go">
+      <a class="pill" id="go-wishlist" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.5 1.1 4.3 2.4h2.4C14 6.1 15.5 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Notre sélection Airbnb</a>
+      <a class="pill ghost" id="go-airbnb" target="_blank" rel="noopener">Tout Airbnb à ces dates</a>
+      <a class="pill ghost" id="go-booking" target="_blank" rel="noopener">Hôtels sur Booking</a>
+    </div>
+  </div>
+</section>
+<main>
+<section id="liste">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">Nos coups de cœur</p>
+        <h2 class="big">À deux pas</h2>
+      </div>
+      <p id="compte" aria-live="polite"></p>
+    </div>
+    <ul class="cards" id="cards"></ul>
+    <div class="empty" id="empty" hidden>
+      <h3 id="empty-t">La sélection arrive bientôt</h3>
+      <p id="empty-p">On repère les plus jolis logements du coin. En attendant, les boutons ci-dessus ouvrent déjà une recherche à Loctudy sur les dates du mariage.</p>
+    </div>
+    <p class="tip">Un conseil&nbsp;: septembre reste une belle saison en Bretagne, réservez tôt&nbsp;! Si vous réservez l’un de ces logements, dites-le-nous dans le <a href="index.html#reponse">formulaire de réponse</a>, on le marquera comme pris pour les autres invités. Et pour les campeurs, la tente est la bienvenue au domaine.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Antoine <i>&amp;</i> Camille</h2>
+      <p>Une question ? N’hésitez pas à la poser dans le <a href="index.html#reponse">formulaire de réponse</a>.</p>
+    </div>
+    <p class="d">11.09.2027 · LOCTUDY</p>
+  </div>
+</footer>
+<script>
+  // ——— À configurer ———
+  // Lien de partage de votre liste de favoris Airbnb (Favoris → la liste → Partager → Copier le lien). Laisser vide pour masquer le bouton.
+  const WISHLIST = "";
+  // Ville utilisée pour les recherches générales Airbnb / Booking
+  const VILLE = "Loctudy, France";
+  // Logements proposés : copiez l'adresse de la page d'annonce (Airbnb, Booking, Abritel, site d'un hôtel…).
+  // Les liens Airbnb et Booking sont automatiquement réglés sur les dates et le nombre de personnes choisis.
+  //   nom       : titre affiché
+  //   lien      : adresse de l'annonce
+  //   photo     : adresse d'une photo (clic droit sur la photo de l'annonce → « Copier l'adresse de l'image »), facultatif
+  //   type      : « Maison », « Appartement », « Chambre d'hôtes », « Hôtel »…
+  //   lieu      : commune ou quartier, ex. « Loctudy » ou « Pont-l'Abbé »
+  //   distance  : distance du domaine de Kerenez, ex. « 5 min à pied » ou « 10 min en voiture »
+  //   couchages : nombre de personnes
+  //   prix      : prix indicatif par nuit en euros (facultatif)
+  //   note      : un petit mot (facultatif)
+  //   pris      : true quand un invité l'a réservé
+  const LOGEMENTS = [
+    // { nom: "Maison de pêcheur face au port", lien: "https://www.airbnb.fr/rooms/12345678", photo: "",
+    //   type: "Maison", lieu: "Loctudy", distance: "5 min à pied", couchages: 6, prix: 180,
+    //   note: "Idéale pour une bande d'amis.", pris: false },
+  ];
+
+  // ——— Dates du séjour ———
+  const ARRIVEES = [["2027-09-10", "Ven. 10"], ["2027-09-11", "Sam. 11"]];
+  const DEPARTS  = [["2027-09-12", "Dim. 12"], ["2027-09-13", "Lun. 13"]];
+  const PERSONNES = [1, 2, 3, 4, 5, 6, 8];
+  const state = { arr: ARRIVEES[0][0], dep: DEPARTS[0][0], pers: 2 };
+
+  const seg = (id, name, items, cur) => {
+    const box = document.getElementById(id);
+    box.innerHTML = items.map(([v, t]) =>
+      `<label><input type="radio" name="${name}" value="${v}"${String(v) === String(cur) ? " checked" : ""}>${t}</label>`).join("");
+    box.addEventListener("change", e => { state[name] = name === "pers" ? +e.target.value : e.target.value; render(); });
+  };
+  seg("arr", "arr", ARRIVEES, state.arr);
+  seg("dep", "dep", DEPARTS, state.dep);
+  seg("pers", "pers", PERSONNES.map(n => [n, n === PERSONNES.at(-1) ? n + "+" : n]), state.pers);
+
+  // Adapte un lien d'annonce aux dates et au nombre de personnes choisis
+  const dated = href => {
+    let u; try { u = new URL(href); } catch { return href; }
+    const h = u.hostname;
+    if (/airbnb\./.test(h)) {
+      u.search = "";
+      u.searchParams.set("check_in", state.arr); u.searchParams.set("check_out", state.dep);
+      u.searchParams.set("adults", state.pers);
+    } else if (/booking\.com$/.test(h)) {
+      u.searchParams.set("checkin", state.arr); u.searchParams.set("checkout", state.dep);
+      u.searchParams.set("group_adults", state.pers); u.searchParams.set("no_rooms", 1);
+    } else if (/abritel\.|vrbo\.com$/.test(h)) {
+      u.searchParams.set("startDate", state.arr); u.searchParams.set("endDate", state.dep);
+      u.searchParams.set("adults", state.pers);
+    }
+    return u.href;
+  };
+  const host = href => { try {
+    const h = new URL(href).hostname;
+    return /airbnb\./.test(h) ? "Airbnb" : /booking\.com$/.test(h) ? "Booking" : /abritel\.|vrbo\.com$/.test(h) ? "Abritel"
+      : /gites-de-france/.test(h) ? "Gîtes de France" : h.replace(/^www\./, "");
+  } catch { return ""; } };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
+  const nuits = () => Math.round((new Date(state.dep) - new Date(state.arr)) / 864e5);
+
+  function render() {
+    const fits = LOGEMENTS.filter(l => !l.couchages || l.couchages >= state.pers);
+    // les logements libres d'abord, puis ceux déjà pris
+    const list = [...fits.filter(l => !l.pris), ...fits.filter(l => l.pris)];
+    document.getElementById("cards").innerHTML = list.map(l => `
+      <li class="card${l.pris ? " full" : ""}">
+        <div class="ph">
+          <div class="img">${l.photo ? `<img src="${esc(l.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ico',innerHTML:HOUSE}))">` : `<span class="ico">${HOUSE}</span>`}</div>
+          ${l.lien ? `<span class="src">${esc(host(l.lien))}</span>` : ""}
+          ${l.prix ? `<span class="tag prix">${esc(l.prix)}&nbsp;€<small>&nbsp;/nuit</small></span>` : ""}
+          ${l.pris ? `<span class="tag stamp">Déjà réservé</span>` : ""}
+        </div>
+        <h3>${esc(l.nom)}</h3>
+        <ul class="meta">
+          ${[l.type, l.lieu, l.distance, l.couchages && `${l.couchages} pers.`].filter(Boolean).map(m => `<li>${esc(m)}</li>`).join("")}
+        </ul>
+        ${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+        ${l.lien ? `<a class="pill" href="${esc(dated(l.lien))}" target="_blank" rel="noopener">Voir les dispos</a>` : ""}
+      </li>`).join("");
+
+    const libres = list.filter(l => !l.pris).length, n = nuits();
+    const empty = document.getElementById("empty");
+    empty.hidden = list.length > 0;
+    if (LOGEMENTS.length && !list.length) {
+      document.getElementById("empty-t").textContent = "Rien d’assez grand ici";
+      document.getElementById("empty-p").textContent = `Aucun logement de notre sélection n’accueille ${state.pers} personnes. Essayez la recherche Airbnb ou Booking ci-dessus, ou réservez à plusieurs logements voisins.`;
+    }
+    document.getElementById("compte").textContent = LOGEMENTS.length
+      ? `${libres} logement${libres > 1 ? "s" : ""} pour ${state.pers} pers. · ${n} nuit${n > 1 ? "s" : ""}` : "";
+
+    const q = encodeURIComponent(VILLE);
+    document.getElementById("go-airbnb").href =
+      `https://www.airbnb.fr/s/${encodeURIComponent(VILLE.replace(/, /g, "--").replace(/ /g, "-"))}/homes?checkin=${state.arr}&checkout=${state.dep}&adults=${state.pers}`;
+    document.getElementById("go-booking").href =
+      `https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${state.arr}&checkout=${state.dep}&group_adults=${state.pers}&no_rooms=1`;
+    const w = document.getElementById("go-wishlist");
+    if (WISHLIST) { w.hidden = false; w.href = WISHLIST; }
+  }
+  render();
+
+  // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous
+  const hdr = document.querySelector("header");
+  const links = [...hdr.querySelectorAll("nav a")];
+  const secs = [...document.querySelectorAll("main section, body > section")];
+  const DARK = ["nuits"];
+  const at = y => secs.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  let tick = false;
+  const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    tick = false;
+    hdr.classList.toggle("stuck", scrollY > 8);
+    const under = at(hdr.getBoundingClientRect().bottom - 20);
+    hdr.classList.toggle("dark", scrollY <= 8 || (!!under && DARK.includes(under.id)));
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "logements.html"));
+  }); };
+  addEventListener("scroll", onScroll, {passive: true}); addEventListener("resize", onScroll); onScroll();
+</script>
+</body>
+</html>
