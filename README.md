@@ -13,7 +13,7 @@ La page `photos.html` propose de partager les photos après le mariage :
 renseigner les liens dans `PHOTOS`, en bas de `photos.html` : `upload` (dépôt des invités,
 même lien que le QR code des tables), `guests` (album des invités), `pro` (galerie de la photographe).
 
-La page `logements.html` présente une sélection de logements autour de Loctudy : en bas du fichier,
-renseigner `WISHLIST` (lien de partage d'une liste de favoris Airbnb) et ajouter les annonces dans
-`LOGEMENTS` (nom, lien, photo, type, lieu, distance, couchages, prix, note).
-Les liens Airbnb, Booking et Abritel s'ouvrent directement sur les dates et le nombre de personnes choisis.
+La page `logements.html` aide les invités à trouver où dormir autour de Loctudy : secteurs et temps de trajet,
+jolis coins, accès, et des liens de recherche Airbnb (zone autour du domaine, `ZONE_AIRBNB`) et Booking (`VILLE`)
+réglés sur les dates et le nombre de personnes choisis. On peut aussi ajouter des annonces précises dans `LOGEMENTS`
+(nom, lien, photo, type, lieu, distance, couchages, prix, note, lat/lng pour la carte) : elles apparaissent en fiches et sur la carte.
