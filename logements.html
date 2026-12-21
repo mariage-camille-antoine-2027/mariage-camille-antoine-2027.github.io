@@ -243,7 +243,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   // ——— À configurer ———
   // Position du domaine de Kerenez sur la carte
   // 102 Kerenez, 29750 Loctudy (même fiche Google que place_id ci-dessous)
-  const DOMAINE = { lat: 47.8376, lng: -4.1793,
+  const DOMAINE = { lat: 47.8404, lng: -4.1816,
     gmaps: "https://www.google.com/maps/search/?api=1&query=Domaine%20de%20Kerenez%2C%20102%20Kerenez%2C%2029750%20Loctudy&query_place_id=ChIJtw2WfQAzF0gRRlF3Zx3c5ps" };
   // Ville utilisée pour la recherche Booking
   const VILLE = "Loctudy, France";
@@ -304,7 +304,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   }).addTo(cmap);
   // Le domaine : la pastille, et sous elle un pin dont la pointe marque l'adresse exacte
   const DOMAINE_ICON = L.divIcon({ className: "", iconSize: null, popupAnchor: [0, -72], html:
-    `<span class="dom"><span class="pin home">♥ Le domaine</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S2 24.2 2 14a13 13 0 0 1 26 0c0 10.2-13 24.5-13 24.5z" fill="#521032" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffd4fc"/></svg></span>` });
+    `<span class="dom"><span class="pin home">♥ Kerenez</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S2 24.2 2 14a13 13 0 0 1 26 0c0 10.2-13 24.5-13 24.5z" fill="#521032" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffd4fc"/></svg></span>` });
   L.marker([DOMAINE.lat, DOMAINE.lng], { icon: DOMAINE_ICON, zIndexOffset: 1000, title: "Domaine de Kerenez" })
     .addTo(cmap).bindPopup(`<div class="coin-pop"><img class="pop-img" src="img/kerenez.jpg" alt=""><b>Domaine de Kerenez</b><span>102 Kerenez, 29750 Loctudy<br>Cocktail, dîner et soirée</span><br><a class="pop-gm" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller ↗</a></div>`, { maxWidth: 240, minWidth: 240 })
     .on("click", () => clearCoin());
