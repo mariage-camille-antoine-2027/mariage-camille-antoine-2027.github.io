@@ -118,6 +118,11 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 #coins .spots li.on{background:var(--paper)}
 #coins .spots li.on .n{background:var(--lime);color:var(--moss)}
 .pin.num{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;background:var(--lime);color:var(--moss);border:2px solid #fff;font-size:14px;transition:transform .2s}
+.coin-pop .pop-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#5210320f}
+.coin-pop b{display:block;font-size:15px;line-height:1.25}
+.coin-pop .credit{display:block;margin-top:2px;font-size:10px;color:#52103280}
+.pop-gm{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--moss)!important;font-size:11px;font-weight:700;text-decoration:none}
+.pop-gm:hover{background:var(--moss);color:var(--lime)!important}
 .pin.num.on{background:var(--wine);color:var(--paper);transform:translate(-50%,-50%) scale(1.25)}
 .map figure{position:relative;border-radius:24px;overflow:hidden}
 .map figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -281,12 +286,14 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 
   // ——— Les jolis coins : carte miniature reliée à la liste ———
   // Un point par élément de la liste, dans le même ordre (lat, lng : clic droit sur Google Maps → copier les coordonnées)
+  //   photo  : image affichée dans la bulle, ex. photo: "img/port-loctudy.jpg" (déposez le fichier dans img/), facultatif
+  //   credit : auteur et licence de la photo, facultatif
   const COINS = [
-    { nom: "Le port de Loctudy",        lat: 47.835534, lng: -4.171784 },
-    { nom: "La plage de Langoz",        lat: 47.8225, lng: -4.1670 },
+    { nom: "Le port de Loctudy",        lat: 47.835534, lng: -4.171784, photo: "img/port-loctudy.jpg" },
+    { nom: "La plage de Langoz",        lat: 47.8225, lng: -4.1670, photo: "img/plage-langoz.jpg" },
     { nom: "La plage de Lodonnec",      lat: 47.813414, lng: -4.171640 },
     { nom: "Le P’tit Bac vers Île-Tudy", lat: 47.838233, lng: -4.174990 },
-    { nom: "La pointe de la Torche",    lat: 47.8380, lng: -4.3500, zoom: 14 },
+    { nom: "La pointe de la Torche",    lat: 47.8374, lng: -4.3530, zoom: 14 },
     { nom: "L’archipel des Glénan",     lat: 47.7225, lng: -3.9965, zoom: 12 },
   ];
   const cmap = L.map("coins-carte", { scrollWheelZoom: false, zoomControl: false });
@@ -299,13 +306,13 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   const DOMAINE_ICON = L.divIcon({ className: "", iconSize: null, popupAnchor: [0, -72], html:
     `<span class="dom"><span class="pin home">♥ Le domaine</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S2 24.2 2 14a13 13 0 0 1 26 0c0 10.2-13 24.5-13 24.5z" fill="#521032" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffd4fc"/></svg></span>` });
   L.marker([DOMAINE.lat, DOMAINE.lng], { icon: DOMAINE_ICON, zIndexOffset: 1000, title: "Domaine de Kerenez" })
-    .addTo(cmap).bindPopup(`<b>Domaine de Kerenez</b><br>102 Kerenez, 29750 Loctudy<br><span>Cocktail, dîner et soirée</span><br><a class="pop-go" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 })
+    .addTo(cmap).bindPopup(`<div class="coin-pop"><img class="pop-img" src="img/kerenez.jpg" alt=""><b>Domaine de Kerenez</b><span>102 Kerenez, 29750 Loctudy<br>Cocktail, dîner et soirée</span><br><a class="pop-gm" href="${DOMAINE.gmaps}" target="_blank" rel="noopener">Y aller ↗</a></div>`, { maxWidth: 240, minWidth: 240 })
     .on("click", () => clearCoin());
   const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c.lat}%2C${c.lng}`;
   const items = [...document.querySelectorAll("#coins .spots li[data-i]")];
   const marks = COINS.map((c, i) => L.marker([c.lat, c.lng], { icon: pin(i + 1, "num"), title: c.nom, zIndexOffset: 2000 })
     .addTo(cmap)
-    .bindPopup(`<b>${esc(c.nom)}</b><br><a class="pop-go" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller</a>`, { maxWidth: 240 })
+    .bindPopup(`<div class="coin-pop">${c.photo ? `<img class="pop-img" src="${esc(c.photo)}" alt="" onerror="this.remove()">` : ""}<b>${esc(c.nom)}</b>${c.credit ? `<span class="credit">Photo&nbsp;: ${esc(c.credit)}</span>` : ""}<a class="pop-gm" href="${gmaps(c)}" target="_blank" rel="noopener">Y aller ↗</a></div>`, { maxWidth: 240, minWidth: 240 })
     // Bulle ouverte = coin sélectionné ; bulle fermée = plus rien de sélectionné
     .on("popupopen", () => { if (cur !== i) focusCoin(i, false); })
     .on("popupclose", () => { if (cur === i) clearCoin(); }));
