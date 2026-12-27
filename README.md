@@ -17,3 +17,6 @@ La page `logements.html` aide les invités à trouver où dormir autour de Loctu
 jolis coins, accès, et des liens de recherche Airbnb (zone autour du domaine, `ZONE_AIRBNB`) et Booking (`VILLE`)
 réglés sur les dates et le nombre de personnes choisis. On peut aussi ajouter des annonces précises dans `LOGEMENTS`
 (nom, lien, photo, type, lieu, distance, couchages, prix, note, lat/lng pour la carte) : elles apparaissent en fiches et sur la carte.
+
+La page `cadeaux.html` présente la liste de mariage : chaque carte ouvre le cadeau correspondant sur MilleMercisMariage,
+où se font les paiements. La liste est une copie : tout cadeau ajouté, modifié ou retiré là-bas est à reporter dans la page.
