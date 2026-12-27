@@ -220,11 +220,13 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}.faq::before,.faq::after{animation:none}}
 
-.pill[aria-disabled=true]{opacity:.55;cursor:default}
-.pill[aria-disabled=true]:hover{background:var(--lime)}
 .pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .pill.ghost:hover{background:#ffffff1f}
-.soon{display:block;margin-top:10px;font-size:13px;opacity:.75}
+/* encadré affiché à la place des boutons tant que les liens ne sont pas en ligne */
+.soon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:22px;padding:16px 22px;border-radius:22px;background:rgba(255,250,238,.14);border:1px solid #fffaee4d;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:15px;line-height:1.35}
+.soon b{flex:none;font-size:clamp(2.4rem,4vw,50px);font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--lime);white-space:nowrap}
+.soon>span{flex:1 1 190px}
+.soon strong{display:block;font-size:16px}
 
 #portes{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px) clamp(64px,8vw,96px)}
 #portes .wrap{max-width:1130px}
@@ -271,7 +273,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
           <a class="pill" data-photos="upload">Partager mes photos</a>
           <a class="pill ghost" data-photos="guests">Voir l’album</a>
         </div>
-        <span class="soon">Disponible le jour du mariage</span>
+        <div class="soon"><b id="jours">Jour J</b><span><strong>Pas encore ouvert</strong> <span id="jours-txt">Rendez-vous le jour du mariage</span></span></div>
       </article>
       <article class="door">
         <img src="img/diner.jpg" alt="">
@@ -279,7 +281,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
         <h2>Le reportage</h2>
         <p>Les photos de notre photographe arriveront ici quelques semaines après le mariage.</p>
         <div class="btns"><a class="pill" data-photos="pro">Voir la galerie</a></div>
-        <span class="soon">Bientôt disponible</span>
+        <div class="soon"><b>Après</b><span><strong>Pas encore en ligne</strong> Quelques semaines après le mariage</span></div>
       </article>
     </div>
   </div>
@@ -303,12 +305,19 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   document.querySelectorAll("[data-photos]").forEach(a => {
     const url = PHOTOS[a.dataset.photos];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.setAttribute("aria-disabled", "true"); }
+    else { a.hidden = true; }
   });
-  // la mention « bientôt disponible » disparaît quand tous les liens de la carte sont renseignés
+  // l'encadré « pas encore ouvert » laisse place aux boutons dès qu'un lien de la carte est renseigné
   document.querySelectorAll(".door").forEach(d => {
-    d.querySelector(".soon").hidden = !d.querySelector('[data-photos][aria-disabled="true"]');
+    const ready = !!d.querySelector("[data-photos][href]");
+    d.querySelector(".soon").hidden = ready;
+    d.querySelector(".btns").hidden = !ready;
   });
+  // compte à rebours en jours, à l'heure française
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+  const left = Math.round((Date.parse("2027-09-11") - Date.parse(today)) / 864e5);
+  document.getElementById("jours").textContent = left > 0 ? "J\u2011" + left : left === 0 ? "Jour J" : "Bientôt";
+  if (left <= 0) document.getElementById("jours-txt").textContent = "Les liens arrivent très vite";
   // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous, lien de la section visible souligné
   const hdr = document.querySelector("header");
   const links = [...hdr.querySelectorAll("nav a")];
