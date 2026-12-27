@@ -18,5 +18,7 @@ jolis coins, accès, et des liens de recherche Airbnb (zone autour du domaine, `
 réglés sur les dates et le nombre de personnes choisis. On peut aussi ajouter des annonces précises dans `LOGEMENTS`
 (nom, lien, photo, type, lieu, distance, couchages, prix, note, lat/lng pour la carte) : elles apparaissent en fiches et sur la carte.
 
-La page `cadeaux.html` présente la liste de mariage : chaque carte ouvre le cadeau correspondant sur MilleMercisMariage,
+La page `liste-de-mariage.html` présente la liste de mariage : chaque carte ouvre le cadeau correspondant sur MilleMercisMariage,
 où se font les paiements. La liste est une copie : tout cadeau ajouté, modifié ou retiré là-bas est à reporter dans la page.
+Le pourcentage financé vient de `financement.json` : montant reçu en euros pour chaque numéro de cadeau (`recu`) et date de mise à jour (`maj`).
+`cadeaux.html` redirige vers cette page.

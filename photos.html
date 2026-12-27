@@ -51,7 +51,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,36px)}
 header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 /* petit écran : le logo sert de lien Accueil, le menu tient sur une ligne */
-@media (max-width:420px){header nav{gap:0 8px}header nav a{font-size:13px}header nav a:first-child{display:none}}
+@media (max-width:570px){header nav{gap:0 clamp(7px,2vw,14px)}header nav a{font-size:13px}header nav a:first-child,header nav .lg{display:none}header nav a>span::first-letter{text-transform:uppercase}header nav a>span{display:inline-block}}
 @media (max-width:370px){header nav a{font-size:12.5px}}
 
 /* hero */
@@ -251,7 +251,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   <div class="wrap">
     <a class="logo" href="index.html#date" aria-label="Camille et Antoine, accueil"><img class="dk" src="img/logo.svg" width="56" height="32" alt=""><img class="lt" src="img/logo-clair.svg" width="56" height="32" alt=""></a>
     <nav aria-label="Navigation principale">
-      <a href="index.html#date">Accueil</a><a href="index.html#venir">Le programme</a><a href="index.html#reponse">RSVP</a><a href="logements.html">Logements</a><a href="photos.html" aria-current="page">Photos</a><a href="cadeaux.html">Cadeaux</a>
+      <a href="index.html#date">Accueil</a><a href="index.html#venir"><span><span class="lg">Le </span>programme</span></a><a href="index.html#reponse">RSVP</a><a href="logements.html">Logements</a><a href="photos.html" aria-current="page">Photos</a><a href="liste-de-mariage.html"><span>Liste <span class="lg">de </span>mariage</span></a>
     </nav>
   </div>
 </header>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste de mariage — Camille & Antoine</title>
+<meta name="description" content="La liste de mariage de Camille et Antoine.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=EB+Garamond&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#521032;--paper:#fff8e6;--moss:#333a19;--cream:#fff6ce;--lime:#e3ed72;--pink:#ffd4fc;--pink2:#ffd6fe;--blush:#e6e7cc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid #8a2458;outline-offset:3px}
+.wrap{max-width:1130px;margin:0 auto}
+.kick{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--moss);font-weight:700;text-decoration:none}
+.pill:hover{background:#f4f8ab}
+
+/* header : identique aux autres pages */
+header{position:sticky;top:0;z-index:50;background:var(--moss);border-bottom:1px solid transparent;transition:background-color .35s,box-shadow .35s,border-color .35s}
+header .wrap{max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 clamp(20px,4vw,40px)}
+header.stuck{background:rgba(255,250,238,.62);border-bottom-color:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px -18px rgba(82,16,50,.35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.stuck{background:rgba(255,248,230,.96)}}
+header.stuck.dark{background:rgba(40,46,18,.5);border-bottom-color:rgba(255,255,255,.14);box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+header .logo{position:relative;display:flex;align-items:center;min-height:44px}
+header .logo img{transition:opacity .35s}
+header .logo .lt{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0}
+header.dark .logo .lt{opacity:1}
+header.dark .logo .dk{opacity:0}
+header nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,36px)}
+header nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none;transition:color .35s}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+header.dark nav a{color:var(--cream)}
+header nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;border-radius:2px;background:var(--wine)}
+header.dark nav a[aria-current]::after{background:var(--lime)}
+/* petit écran : le logo sert de lien Accueil, le menu tient sur une ligne */
+@media (max-width:570px){header nav{gap:0 clamp(7px,2vw,14px)}header nav a{font-size:13px}header nav a:first-child,header nav .lg{display:none}header nav a>span::first-letter{text-transform:uppercase}header nav a>span{display:inline-block}}
+@media (max-width:370px){header nav a{font-size:12.5px}}
+
+#liste{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px);text-align:center}
+#liste .kick{color:var(--lime)}
+#liste h1{font-weight:900;font-size:clamp(2.5rem,7vw,84px);line-height:.9;letter-spacing:-.065em;margin-top:12px;color:var(--pink2);text-transform:uppercase}
+#liste .txt{margin:20px auto 0;max-width:38rem}
+#liste .pill{margin-top:28px}
+#liste .tip{margin:14px auto 0;max-width:38rem;font-size:14px;opacity:.9}
+
+#cadeaux{padding:clamp(40px,6vw,64px) clamp(20px,4vw,40px)}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border:0;margin:0 auto;border-radius:28px;background:#5210320f;width:fit-content;max-width:100%}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:hover{background:#ffffffb0}
+.seg label:has(:checked){background:var(--wine);color:var(--paper);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid #8a2458;outline-offset:2px}
+.gifts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.gifts a{display:flex;flex-direction:column;height:100%;padding:12px 12px 16px;border-radius:22px;background:#fff;text-decoration:none;box-shadow:0 14px 32px -24px rgba(82,16,50,.45);transition:box-shadow .25s}
+.gifts a:hover{box-shadow:0 22px 40px -22px rgba(82,16,50,.6)}
+.im{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--blush)}
+.im img{width:100%;height:100%;object-fit:cover}
+.gifts h3{margin:14px 6px 12px;font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:auto 6px 0;color:var(--moss)}
+.ft b{font-size:16px}
+.ft span{padding:8px 16px;border-radius:999px;background:var(--lime);font-size:14px;font-weight:700}
+.gifts a:hover .ft span{background:var(--moss);color:var(--lime)}
+.fin{display:block;margin:auto 6px 14px;color:var(--moss)}
+.fin i{display:block;height:8px;border-radius:999px;background:var(--blush);overflow:hidden}
+.fin u{display:block;height:100%;width:0;border-radius:999px;background:var(--wine)}
+.fin em{display:block;margin-top:6px;font-size:13px;font-weight:600;font-style:normal}
+.fin:not([hidden])+.ft{margin-top:0}
+@media (max-width:560px){.fin{margin-inline:4px;margin-bottom:10px}.gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gifts a{padding:8px 8px 12px;border-radius:18px}.gifts h3{font-size:15px;margin:10px 4px}.ft{flex-direction:column;align-items:stretch;gap:8px;margin-inline:4px}.ft span{text-align:center}}
+.note{margin:32px auto 0;max-width:40rem;text-align:center;font-size:14px;color:var(--moss)}
+
+footer{padding:48px clamp(28px,5vw,48px)}
+footer .wrap{max-width:1034px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+footer h2{font-weight:900;font-size:clamp(30px,4vw,36px);text-transform:uppercase;letter-spacing:-.025em}
+footer h2 i{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+footer p{margin-top:12px}
+footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html#date" aria-label="Camille et Antoine, accueil"><img class="dk" src="img/logo.svg" width="56" height="32" alt=""><img class="lt" src="img/logo-clair.svg" width="56" height="32" alt=""></a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#date">Accueil</a><a href="index.html#venir"><span><span class="lg">Le </span>programme</span></a><a href="index.html#reponse">RSVP</a><a href="logements.html">Logements</a><a href="photos.html">Photos</a><a href="liste-de-mariage.html" aria-current="page"><span>Liste <span class="lg">de </span>mariage</span></a>
+    </nav>
+  </div>
+</header>
+<section id="liste">
+  <div class="wrap">
+    <p class="kick">Cadeaux</p>
+    <h1>Liste de mariage</h1>
+    <p class="txt">Vous trouverez ici les présents que nous rêvons de nous offrir pour débuter cette nouvelle aventure à deux. Merci du fond du cœur pour votre générosité, et surtout pour faire partie de ce moment.</p>
+    <a class="pill" href="https://www.millemercismariage.com/camille-antoine-2027/liste.html" target="_blank" rel="noopener">Offrir le montant de mon choix</a>
+    <p class="tip">Vous pouvez aussi choisir un cadeau ci-dessous et y participer, en partie ou en totalité.</p>
+  </div>
+</section>
+<main id="cadeaux">
+  <div class="wrap">
+    <fieldset class="seg" id="filtre" aria-label="Filtrer les cadeaux"><label><input type="radio" name="g" value="" checked>Tout</label><label><input type="radio" name="g" value="voyage">Voyage &amp; sport</label><label><input type="radio" name="g" value="maison">Maison &amp; cuisine</label><label><input type="radio" name="g" value="loisirs">Loisirs &amp; sorties</label></fieldset>
+    <ul class="gifts" id="gifts">
+      <li data-id="3683593" data-prix="2000" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683593.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/336898/1798226318pllk6_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Notre voyage</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>2&nbsp;000&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683594" data-prix="489" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683594.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337321/1798234709hdhak_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une grande valise</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>489&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683606" data-prix="200" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683606.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/335481/1797773339bega8_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une sortie pêche encadrée sur le Loch Ness</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>200&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683605" data-prix="400" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683605.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337357/17978653961zbza_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Des équipements de vélo de route pour le bikepacking</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>400&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683600" data-prix="500" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683600.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337173/179819435365uyp_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Le niveau 2 de voile pour deux</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>500&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683601" data-prix="800" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683601.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337550/17981285284ubgt_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Des skis</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>800&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683604" data-prix="200" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683604.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2025/327671/179796957388gud_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>2 places pour Roland-Garros</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>200&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683603" data-prix="140" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683603.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/334417/17980460297jwp9_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>2 places pour un match de rugby</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>140&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683592" data-prix="2000" data-g="voyage"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683592.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/330802/17871754940yirm_595.png" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un vélo électrique urbain Sunn Start S1</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>2&nbsp;000&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683622" data-prix="300" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683622.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/334043/1798105656tf4y9_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un buffet en bois</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>300&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683621" data-prix="349" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683621.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337573/1798108721ngzti_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une table basse</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>349&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683620" data-prix="559" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683620.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/336602/1798126614f7uaq_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une table à manger en bois</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>559&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3684965" data-prix="300" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3684965.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337598/1798387711qlssx_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une parure de lit</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>300&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683616" data-prix="500" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683616.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337565/1798114835p29x4_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un robot pâtissier KitchenAid</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>500&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683615" data-prix="799" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683615.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337321/1798223113drjfs_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une machine à café à grains</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>799&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683589" data-prix="250" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683589.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/331750/1798223993x8yo2_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une batterie de cuisine en inox</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>250&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683618" data-prix="130" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683618.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/334470/1797713349o3cww_595.png" alt="" loading="lazy" onerror="this.remove()"></span><h3>Des couvercles en verre</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>130&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683614" data-prix="129.99" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683614.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337321/1798232218adayr_595.png" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un appareil à gaufres et croques</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>129,99&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683613" data-prix="99.99" data-g="maison"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683613.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337321/1798229519hipiq_595.png" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un appareil à raclette, gril et plancha</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>99,99&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683639" data-prix="250" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683639.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337173/1798194203m0i7x_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un restaurant étoilé</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>250&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683599" data-prix="80" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683599.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337173/17982075568srh4_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un cours d’œnologie</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>80&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683609" data-prix="200" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683609.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/335955/17972482479fmav_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Le Roi Lion au Théâtre Mogador</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>200&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683611" data-prix="150" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683611.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/336811/1795352822q45so_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une fusée en Lego</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>150&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683610" data-prix="300" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683610.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/336511/1797468689m3r6i_595.jpeg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une machine à coudre</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>300&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683596" data-prix="600" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683596.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337198/1798233983dcxl1_595.jpeg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Un appareil photo</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>600&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683597" data-prix="219" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683597.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337510/1797873774y7nxg_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une platine vinyle Sony PS-LX3BT</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>219&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683598" data-prix="459.99" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683598.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337536/1797948456zh3cs_595.jpg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Une console Nintendo Switch 2</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>459,99&nbsp;€</b><span>Participer</span></span></a></li>
+      <li data-id="3683612" data-prix="100" data-g="loisirs"><a href="https://www.millemercismariage.com/camille-antoine-2027/liste/cadeau-3683612.html" target="_blank" rel="noopener"><span class="im"><img src="https://www.millemercismariage.com/uploads/photos/cadeaux/2026/337198/1798242924m7ugz_595.jpeg" alt="" loading="lazy" onerror="this.remove()"></span><h3>Du beau temps pour le 11 septembre 2027</h3><span class="fin" hidden><i><u></u></i><em></em></span><span class="ft"><b>100&nbsp;€</b><span>Participer</span></span></a></li>
+    </ul>
+    <p class="note">Le paiement se fait sur MilleMercisMariage. Le montant restant à offrir pour chaque cadeau y est indiqué.<span id="maj"></span></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Antoine <i>&amp;</i> Camille</h2>
+      <p>Une question ? N’hésitez pas à la poser dans le <a href="index.html#reponse">formulaire de réponse</a>.</p>
+    </div>
+    <p class="d">11.09.2027 · LOCTUDY</p>
+  </div>
+</footer>
+<script>
+  document.getElementById("filtre").addEventListener("change", e => {
+    document.querySelectorAll("#gifts li").forEach(li => { li.hidden = !!e.target.value && li.dataset.g !== e.target.value; });
+  });
+  // Financement : montants reçus par cadeau, à tenir à jour dans financement.json
+  fetch("financement.json", {cache: "no-cache"}).then(r => r.json()).then(({maj, recu}) => {
+    document.querySelectorAll("#gifts li").forEach(li => {
+      const prix = +li.dataset.prix, r = +recu[li.dataset.id] || 0;
+      // jamais 100 % tant qu'il reste quelque chose à offrir, jamais 0 % dès le premier don
+      const pct = r >= prix ? 100 : r > 0 ? Math.min(99, Math.max(1, Math.round(r / prix * 100))) : 0;
+      const fin = li.querySelector(".fin");
+      fin.querySelector("u").style.width = pct + "%";
+      fin.querySelector("em").textContent = pct === 100 ? "Entièrement financé, merci !" : pct + " % financé";
+      fin.hidden = false;
+    });
+    document.getElementById("maj").textContent = " Pourcentages mis à jour le " + new Date(maj + "T12:00").toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"}) + ".";
+  }).catch(() => {});
+  const hdr = document.querySelector("header"), top1 = document.getElementById("liste");
+  const onScroll = () => {
+    hdr.classList.toggle("stuck", scrollY > 8);
+    hdr.classList.toggle("dark", scrollY <= 8 || top1.getBoundingClientRect().bottom > hdr.getBoundingClientRect().bottom - 20);
+  };
+  addEventListener("scroll", onScroll, {passive: true}); addEventListener("resize", onScroll); onScroll();
+</script>
+</body>
+</html>
