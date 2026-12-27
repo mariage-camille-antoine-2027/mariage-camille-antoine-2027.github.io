@@ -22,3 +22,8 @@ La page `liste-de-mariage.html` présente la liste de mariage : chaque carte ouv
 où se font les paiements. La liste est une copie : tout cadeau ajouté, modifié ou retiré là-bas est à reporter dans la page.
 Le pourcentage financé vient de `financement.json` : montant reçu en euros pour chaque numéro de cadeau (`recu`) et date de mise à jour (`maj`).
 `cadeaux.html` redirige vers cette page.
+
+La page `liste-de-mariage-v2.html` est une variante à l'essai, absente du menu : chaque carte ouvre directement l'écran de participation
+de la cagnotte OnParticipe. Au retour sur la page, l'invité indique son montant et la jauge du cadeau avance. Ces montants sont déclaratifs :
+ils sont enregistrés dans un Google Sheet, où ils se vérifient et se corrigent (colonne Montant). Pour l'activer, installer
+`apps-script/cagnotte.gs` et renseigner `ENDPOINT` en bas de la page. Pour l'essayer sans rien envoyer : `liste-de-mariage-v2.html?demo`.
