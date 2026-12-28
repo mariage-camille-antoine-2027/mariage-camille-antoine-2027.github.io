@@ -502,7 +502,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       field.setSelectionRange(at, at);
       hint.textContent = street ? "Ajoutez votre numéro au début de l’adresse." : "Bâtiment, étage, chez… ? Ajoutez-le à la suite.";
     };
-    const show = () => {
+    const show = q => {
       list.replaceChildren(...found.map((a, i) => {
         const li = document.createElement("li"), city = document.createElement("span");
         li.id = "addr-" + i; li.setAttribute("role", "option");
@@ -513,7 +513,7 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       }));
       mark(-1);
       pop.hidden = !found.length;
-      hint.textContent = found.length ? "" : "Adresse introuvable ou à l’étranger ? Écrivez-la en entier, ça nous va aussi.";
+      hint.textContent = found.length || q.length < 12 ? "" : "Adresse introuvable ou à l’étranger ? Écrivez-la en entier, ça nous va aussi.";
     };
     const search = async q => {
       ctrl = new AbortController();
@@ -523,9 +523,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
         if (!r.ok) throw new Error(r.status);
         const {features} = await r.json();
         if (signal.aborted) return;
-        // une commune seule ne suffit pas pour envoyer un courrier
-        found = features.map(f => f.properties).filter(a => a.type !== "municipality" && a.name && a.postcode && a.city).slice(0, 5);
-        show();
+        // une commune seule ne suffit pas pour envoyer un courrier ; un lieu-dit peut revenir deux fois (rue et lieu-dit)
+        const seen = new Set(), once = a => { const k = a.name + a.postcode + a.city; return !seen.has(k) && seen.add(k); };
+        found = features.map(f => f.properties).filter(a => a.type !== "municipality" && a.name && a.postcode && a.city && once(a)).slice(0, 5);
+        show(q);
       } catch { if (!signal.aborted) { close(); hint.textContent = ""; } }
     };
     field.addEventListener("input", () => {
