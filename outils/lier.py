@@ -1,9 +1,9 @@
-"""Relie des cadeaux à leur cagnotte dans liste-de-mariage-v2.html, après avoir vérifié titre et objectif.
+"""Relie des cadeaux à leur cagnotte dans liste-de-mariage.html, après avoir vérifié titre et objectif.
 Usage : python3 outils/lier.py "Titre du cadeau=CODE" ["Autre cadeau=CODE" ...]"""
 import html, re, sys, time, urllib.request
 from pathlib import Path
 
-PAGE = Path(__file__).resolve().parent.parent / "liste-de-mariage-v2.html"
+PAGE = Path(__file__).resolve().parent.parent / "liste-de-mariage.html"
 s = PAGE.read_text("utf-8")
 net = lambda t: re.sub(r"\s+", " ", html.unescape(t).replace("’", "'")).strip()
 

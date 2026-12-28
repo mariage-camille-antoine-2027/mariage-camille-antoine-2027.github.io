@@ -5,7 +5,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER = RACINE / "jauges.json"
 
-codes = re.findall(r'data-c="(\w+)"', (RACINE / "liste-de-mariage-v2.html").read_text("utf-8"))
+codes = re.findall(r'data-c="(\w+)"', (RACINE / "liste-de-mariage.html").read_text("utf-8"))
 avant = json.loads(FICHIER.read_text()) if FICHIER.exists() else {}
 recu, erreurs = {}, []
 
