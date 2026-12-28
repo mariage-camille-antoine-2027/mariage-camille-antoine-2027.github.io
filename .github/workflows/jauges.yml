@@ -1,0 +1,40 @@
+name: Jauges de la liste de mariage
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [liste-de-mariage-v2.html, outils/jauges.py, .github/workflows/jauges.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: jauges
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/jauges.py
+      - name: Enregistrer si un montant a changé
+        if: always()
+        run: |
+          git add jauges.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Jauges : nouveaux montants"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      # GitHub coupe les tâches planifiées après 60 jours sans activité : on la réactive à chaque passage
+      - name: Garder la tâche active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/jauges.yml/enable"
