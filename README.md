@@ -23,8 +23,9 @@ directement l'écran de participation. Le code de la cagnotte (fin de `onpartici
 une carte sans cagnotte affiche « Bientôt ». La liste, les textes, les prix et les liens viennent du Google Sheet « Liste de mariage » :
 tout changement là-bas est à reporter. Pour relier une cagnotte : `python3 outils/lier.py "Titre du cadeau=CODE"`
 (vérifie que le titre et l'objectif concordent).
-Les cadeaux sont rangés par niveau d'envie, du plus rêvé au petit plaisir : trois sections `envie e3`, `e2` et `e1` (3, 2 et 1 cœurs).
-Pour changer la priorité d'un cadeau, déplacer sa ligne `<li>` ; dans une section, l'ordre des lignes est l'ordre d'affichage.
+Les cadeaux sont rangés par niveau d'envie, selon la colonne « Priorité » du Google Sheet : 1 = « On en rêve » (section `p1`, 3 cœurs),
+2 = « On en parle souvent » (`p2`, 2 cœurs), 3 = « On ne dirait pas non » (`p3`, 1 cœur). Pour changer la priorité d'un cadeau,
+déplacer sa ligne `<li>` ; dans une section, l'ordre des lignes est l'ordre d'affichage (celui du Sheet).
 Toutes les heures environ, `.github/workflows/jauges.yml` lance `outils/jauges.py`, qui relève le montant récolté de chaque cagnotte
 et l'enregistre dans `jauges.json` (à ne pas modifier à la main).
 `cadeaux.html` redirige vers cette page.
