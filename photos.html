@@ -222,11 +222,6 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 
 .pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .pill.ghost:hover{background:#ffffff1f}
-/* encadré affiché à la place des boutons tant que les liens ne sont pas en ligne */
-.soon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:22px;padding:16px 22px;border-radius:22px;background:rgba(255,250,238,.14);border:1px solid #fffaee4d;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:15px;line-height:1.35}
-.soon b{flex:none;font-size:clamp(2.4rem,4vw,50px);font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--lime);white-space:nowrap}
-.soon>span{flex:1 1 190px}
-.soon strong{display:block;font-size:16px}
 
 #portes{background:var(--moss);color:var(--cream);padding:clamp(48px,7vw,80px) clamp(20px,4vw,40px) clamp(64px,8vw,96px)}
 #portes .wrap{max-width:1130px}
@@ -245,6 +240,12 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
 .door .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .door .sticker{position:absolute;top:22px;right:20px;display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:15px;letter-spacing:-.02em;font-weight:800;transform:rotate(6deg)}
 .door .sticker svg{width:20px;height:20px}
+/* carte pas encore ouverte (.wait) : photo en noir et blanc, sticker « Bientôt », boutons masqués */
+.door .soon{margin-top:18px;font-size:17px;font-weight:700;color:var(--lime)}
+.door .bientot{position:absolute;top:13%;left:50%;translate:-50% 0;padding:12px 30px 16px;font-size:clamp(3rem,6vw,76px);white-space:nowrap;box-shadow:0 18px 40px -16px #0009}
+.door:nth-child(2) .bientot{transform:rotate(5deg)}
+.door.wait>img{filter:grayscale(1) brightness(.8)}
+.door.wait .btns,.door.wait .sticker,.door:not(.wait) .soon,.door:not(.wait) .bientot{display:none}
 @media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:480px}}
 </style></head><body>
 <header>
@@ -263,9 +264,10 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
       <p>Revivez la journée sous tous les angles&nbsp;: les photos prises par chacun d’entre vous, et le reportage de notre photographe.</p>
     </div>
     <div class="doors">
-      <article class="door">
+      <article class="door wait">
         <img src="img/kerenez.jpg" alt="">
         <span class="tag sticker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg> Sur votre table</span>
+        <span class="tag bientot">Bientôt</span>
         <p class="n">01 · Les invités</p>
         <h2>Les photos de tout le monde</h2>
         <p>Déposez vos photos ici, ou scannez le QR code posé sur votre table le jour J.</p>
@@ -273,15 +275,16 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
           <a class="pill" data-photos="upload">Partager mes photos</a>
           <a class="pill ghost" data-photos="guests">Voir l’album</a>
         </div>
-        <div class="soon"><b id="jours">Jour J</b><span><strong>Pas encore ouvert</strong> <span id="jours-txt">Rendez-vous le jour du mariage</span></span></div>
+        <p class="soon">Ouverture le jour du mariage</p>
       </article>
-      <article class="door">
+      <article class="door wait">
         <img src="img/diner.jpg" alt="">
+        <span class="tag bientot">Bientôt</span>
         <p class="n">02 · La photographe</p>
         <h2>Le reportage</h2>
         <p>Les photos de notre photographe arriveront ici quelques semaines après le mariage.</p>
         <div class="btns"><a class="pill" data-photos="pro">Voir la galerie</a></div>
-        <div class="soon"><b>Après</b><span><strong>Pas encore en ligne</strong> Quelques semaines après le mariage</span></div>
+        <p class="soon">En ligne après le mariage</p>
       </article>
     </div>
   </div>
@@ -307,17 +310,8 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
     else { a.hidden = true; }
   });
-  // l'encadré « pas encore ouvert » laisse place aux boutons dès qu'un lien de la carte est renseigné
-  document.querySelectorAll(".door").forEach(d => {
-    const ready = !!d.querySelector("[data-photos][href]");
-    d.querySelector(".soon").hidden = ready;
-    d.querySelector(".btns").hidden = !ready;
-  });
-  // compte à rebours en jours, à l'heure française
-  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
-  const left = Math.round((Date.parse("2027-09-11") - Date.parse(today)) / 864e5);
-  document.getElementById("jours").textContent = left > 0 ? "J\u2011" + left : left === 0 ? "Jour J" : "Bientôt";
-  if (left <= 0) document.getElementById("jours-txt").textContent = "Les liens arrivent très vite";
+  // la carte reprend ses couleurs et ses boutons dès qu'un de ses liens est renseigné
+  document.querySelectorAll(".door").forEach(d => d.classList.toggle("wait", !d.querySelector("[data-photos][href]")));
   // Menu : effet verre dès qu'on descend, teinte adaptée à la section dessous, lien de la section visible souligné
   const hdr = document.querySelector("header");
   const links = [...hdr.querySelectorAll("nav a")];
