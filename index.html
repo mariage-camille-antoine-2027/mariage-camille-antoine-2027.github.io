@@ -144,7 +144,17 @@ legend{padding:0}
 .inp input,.inp textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid #333a1933;background:#fff;padding:0 14px;font:400 16px Inter,sans-serif;color:var(--wine);transition:border-color .15s,box-shadow .15s}
 .inp textarea{display:block;padding:13px 14px;min-height:48px;height:48px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
 .inp input:focus,.inp textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px #ffd4fcaa}
-.ph input::placeholder{color:#333a1980}
+.ph input::placeholder,.addr textarea::placeholder{color:#333a1980}
+/* adresse : propositions de la Base Adresse Nationale sous le champ */
+.addr label{display:grid;gap:6px}
+.addr-box{position:relative}
+.addr-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;padding:6px;border-radius:16px;background:#fff;border:1px solid #333a1926;box-shadow:0 18px 40px -16px rgba(82,16,50,.4)}
+.addr-pop ul{list-style:none;margin:0;padding:0}
+.addr-pop li{padding:9px 12px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.3;color:var(--wine);cursor:pointer}
+.addr-pop li span{display:block;font-size:13px;font-weight:400;color:#333a19cc}
+.addr-pop li:hover,.addr-pop li[aria-selected=true]{background:var(--blush)}
+.addr-pop p{padding:6px 12px 4px;font-size:12px;font-weight:400;color:#333a19b3}
+#addr-hint:empty{display:none}
 .switch{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;min-height:44px;padding:6px 18px 6px 6px;border-radius:14px;background:#5210320d;cursor:pointer;font-size:16px;font-weight:600;color:var(--wine)}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
 .switch i{flex:none;position:relative;width:52px;height:30px;border-radius:999px;background:#5210323d;transition:background .2s}
@@ -310,7 +320,17 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
         <div class="step-f" id="s-more" hidden>
           <h3><i>3</i>Derniers détails</h3>
           <div class="two present-only">
-            <label class="inp">Adresse postale <small>Pour vous envoyer le faire-part</small><textarea name="address" autocomplete="street-address" rows="1" maxlength="300"></textarea></label>
+            <div class="inp addr">
+              <label for="address">Adresse postale <small>Pour vous envoyer le faire-part</small></label>
+              <div class="addr-box">
+                <textarea id="address" name="address" autocomplete="off" spellcheck="false" rows="1" maxlength="300" placeholder="Ex. : 12 rue du Port, Loctudy" aria-autocomplete="list" aria-controls="addr-list" aria-describedby="addr-hint"></textarea>
+                <div class="addr-pop" id="addr-pop" hidden>
+                  <ul id="addr-list" role="listbox" aria-label="Adresses proposées"></ul>
+                  <p>Source : Base Adresse Nationale</p>
+                </div>
+              </div>
+              <small id="addr-hint" role="status"></small>
+            </div>
             <label class="inp present-only">Une chanson pour la soirée <small>Celle qui vous fera danser</small><textarea name="music" rows="1" maxlength="200"></textarea></label>
           </div>
           <label class="inp">Une question, un petit mot&nbsp;? <small>Facultatif</small><textarea name="question" rows="1" maxlength="1000"></textarea></label>
@@ -458,6 +478,76 @@ footer .d{font-size:14px;font-weight:700;letter-spacing:.2em}
   form.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") grow(e.target); else revealMore(); });
   form.addEventListener("input", e => e.target.closest(".bad")?.classList.remove("bad"));
   refresh();
+
+  // Adresse : propositions de la Base Adresse Nationale (service de géocodage de la Géoplateforme, IGN).
+  // C'est une aide : une adresse à l'étranger, ou un service en panne, n'empêche pas d'écrire à la main.
+  {
+    const BAN = "https://data.geopf.fr/geocodage/search";
+    const field = document.getElementById("address"), pop = document.getElementById("addr-pop");
+    const list = document.getElementById("addr-list"), hint = document.getElementById("addr-hint");
+    let timer, ctrl, found = [], active = -1, picked = "";
+
+    const close = () => { clearTimeout(timer); ctrl?.abort(); pop.hidden = true; active = -1; field.removeAttribute("aria-activedescendant"); };
+    const mark = i => {
+      active = i;
+      [...list.children].forEach((li, n) => li.setAttribute("aria-selected", String(n === i)));
+      if (i < 0) field.removeAttribute("aria-activedescendant"); else field.setAttribute("aria-activedescendant", "addr-" + i);
+    };
+    const pick = i => {
+      const a = found[i], street = a.type === "street";
+      field.value = `${a.name}, ${a.postcode} ${a.city}`;
+      picked = street ? "" : field.value; // une fois l'adresse choisie, on peut la compléter sans relancer la recherche
+      close(); grow(field); field.focus();
+      const at = street ? 0 : field.value.length;
+      field.setSelectionRange(at, at);
+      hint.textContent = street ? "Ajoutez votre numéro au début de l’adresse." : "Bâtiment, étage, chez… ? Ajoutez-le à la suite.";
+    };
+    const show = () => {
+      list.replaceChildren(...found.map((a, i) => {
+        const li = document.createElement("li"), city = document.createElement("span");
+        li.id = "addr-" + i; li.setAttribute("role", "option");
+        city.textContent = `${a.postcode} ${a.city}`;
+        li.append(a.name, city);
+        li.addEventListener("click", () => pick(i));
+        return li;
+      }));
+      mark(-1);
+      pop.hidden = !found.length;
+      hint.textContent = found.length ? "" : "Adresse introuvable ou à l’étranger ? Écrivez-la en entier, ça nous va aussi.";
+    };
+    const search = async q => {
+      ctrl = new AbortController();
+      const {signal} = ctrl;
+      try {
+        const r = await fetch(BAN + "?" + new URLSearchParams({q, limit: "10", autocomplete: "1"}), {signal});
+        if (!r.ok) throw new Error(r.status);
+        const {features} = await r.json();
+        if (signal.aborted) return;
+        // une commune seule ne suffit pas pour envoyer un courrier
+        found = features.map(f => f.properties).filter(a => a.type !== "municipality" && a.name && a.postcode && a.city).slice(0, 5);
+        show();
+      } catch { if (!signal.aborted) { close(); hint.textContent = ""; } }
+    };
+    field.addEventListener("input", () => {
+      clearTimeout(timer); ctrl?.abort();
+      if (picked && field.value.includes(picked)) return;
+      picked = "";
+      // le service attend 3 à 200 caractères, en commençant par une lettre ou un chiffre
+      const q = field.value.replace(/\s+/g, " ").replace(/^[^\p{L}\p{N}]+/u, "").trim().slice(0, 200);
+      if (q.length < 4) { close(); hint.textContent = ""; return; }
+      timer = setTimeout(search, 250, q);
+    });
+    field.addEventListener("keydown", e => {
+      if (pop.hidden || e.isComposing) return;
+      const n = found.length;
+      if (e.key === "ArrowDown") { e.preventDefault(); mark((active + 1) % n); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(active <= 0 ? n - 1 : active - 1); }
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(active); }
+      else if (e.key === "Escape") { e.preventDefault(); close(); }
+    });
+    pop.addEventListener("mousedown", e => e.preventDefault()); // garde le curseur dans le champ pendant le choix
+    field.addEventListener("blur", close);
+  }
 
   const val = n => (form.querySelector(`[name="${n}"]`)?.value || "").trim();
   const diet = id => { const d = form.querySelector(`input[name="${id}_diet"]:checked`)?.value || "Aucun";

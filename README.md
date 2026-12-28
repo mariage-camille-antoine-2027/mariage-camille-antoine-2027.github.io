@@ -8,6 +8,8 @@ Version statique du site (GitHub Pages), indépendante du projet Figma Make de l
 
 Le formulaire envoie les réponses vers un Google Sheet via Google Apps Script :
 renseigner l'URL de l'application Web dans `ENDPOINT`, en bas de `index.html`.
+Le champ « Adresse postale » propose les adresses de la Base Adresse Nationale (API de géocodage de la Géoplateforme, sans clé,
+`BAN` dans `index.html`). La saisie libre reste possible, pour les adresses à l'étranger ou si le service ne répond pas.
 
 La page `photos.html` propose de partager les photos après le mariage :
 renseigner les liens dans `PHOTOS`, en bas de `photos.html` : `upload` (dépôt des invités,
